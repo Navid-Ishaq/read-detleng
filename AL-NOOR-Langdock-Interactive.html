@@ -1,0 +1,1259 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AL-NOOR | Langdock portfolio</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f1f6fc;color:#17263d;font:16px/1.75 system-ui,Arial,sans-serif}aside{position:fixed;inset:0 auto 0 0;width:280px;background:#fff;border-right:1px solid #dce5f2;padding:25px;overflow:auto}aside strong{color:#1847a3;font-size:19px}aside a{display:block;color:#334155;text-decoration:none;font-size:13px;padding:7px 0;border-bottom:1px solid #eef2f8}aside a:hover{color:#7c3aed}main{margin-left:280px;max-width:1450px;padding:40px 6vw 65px}h1{font-size:clamp(32px,4vw,55px);line-height:1.13;color:#122b5c;margin:0 0 25px;letter-spacing:-1.6px}header{background:linear-gradient(115deg,#e0f2ff,#f0e5ff 58%,#fff0c8);padding:30px;border-radius:22px;border:1px solid #fff;box-shadow:0 12px 30px #213c7512;margin-bottom:24px}header b{color:#6238b1;letter-spacing:2px;font-size:12px}h2{font-size:27px;color:#164294;margin-top:55px;padding:12px 0;border-bottom:3px solid #b8d7ff;scroll-margin-top:15px}h3{color:#7536aa}a{color:#1758b4;overflow-wrap:anywhere}table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #dce5f2;border-radius:12px;overflow:hidden;background:white;margin:20px 0}th,td{text-align:left;padding:13px;vertical-align:top;border-bottom:1px solid #e8eef6}th{background:#dcecff;color:#153b80}tr:nth-child(even) td{background:#f8fbff}.diagram{margin:25px 0;background:white;border:1px solid #dbe5f3;border-radius:17px;box-shadow:0 10px 24px #17386a12;overflow:hidden}.diagram figcaption{padding:16px 20px;background:linear-gradient(100deg,#e3f2ff,#f2e7ff,#fff1ce);font-weight:750;color:#183973}.tools{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid #e3eaf4;flex-wrap:wrap}.tools button{background:#e8f0ff;border:1px solid #b9d1ff;border-radius:7px;padding:5px 13px;color:#164294;cursor:pointer;font-weight:700}.tools span{font-size:12px;color:#52637c}.viewport{overflow:auto;padding:16px;max-height:700px}.canvas{width:max-content;min-width:100%;text-align:center}.canvas svg{display:inline-block;max-width:none;vertical-align:middle}.node{cursor:pointer;transition:opacity .15s}.edge{transition:opacity .15s}.dim{opacity:.15}.selected polygon,.selected path,.selected ellipse{stroke-width:4!important}pre{white-space:pre-wrap}blockquote{border-left:4px solid #7c3aed;padding-left:14px}footer{margin-top:60px;color:#52637c;font-size:13px}@media(max-width:850px){aside{position:static;width:auto;max-height:220px}main{margin:0;padding:24px}h1{font-size:34px}table{display:block;overflow:auto}}</style><aside><strong>AL-NOOR · PORTFOLIO</strong><nav><a href="#executive-summary">Executive summary</a><a href="#1-the-business-problem">1. The business problem</a><a href="#2-the-starting-point-an-academy-controlled-student-community">2. The starting point: an academy-controlled student community</a><a href="#3-student-onboarding-and-lifecycle-management">3. Student onboarding and lifecycle management</a><a href="#4-reusing-existing-educational-assets-xml-to-json-migration">4. Reusing existing educational assets: XML to JSON migration</a><a href="#5-course-and-test-administration">5. Course and test administration</a><a href="#6-personalised-learning-and-assessment">6. Personalised learning and assessment</a><a href="#7-teacher-empowerment-question-level-content-management">7. Teacher empowerment: question-level content management</a><a href="#8-human-in-the-loop-ai-content-generation">8. Human-in-the-loop AI content generation</a><a href="#9-one-click-educational-material-export">9. One-click educational material export</a><a href="#10-teaching-and-video-production-studio">10. Teaching and video production studio</a><a href="#11-the-public-website-course-discovery-and-enquiries">11. The public website: course discovery and enquiries</a><a href="#12-high-level-system-architecture">12. High-level system architecture</a><a href="#13-how-we-built-it-human-led-ai-assisted-engineering">13. How we built it: human-led, AI-assisted engineering</a><a href="#14-business-value-and-relevance-to-langdock">14. Business value and relevance to Langdock</a><a href="#15-current-scope-and-next-steps">15. Current scope and next steps</a><a href="#16-portfolio-evidence-and-limitations">16. Portfolio evidence and limitations</a></nav></aside><main><header><b>HUMAN-LED · AI-ASSISTED · EDUCATIONAL TECHNOLOGY</b><div>Langdock portfolio case study / Interactive visual edition</div></header><h1>From a Real Educational Business Problem to an AI-Assisted Learning Ecosystem</h1>
+<p><strong>AL-NOOR Asian Educational Centre | AapKaUstaad.com</strong><br />
+<strong>Portfolio case study for Langdock — Build Your Own Role</strong><br />
+30 November 2026 · Living document</p>
+<p><a href="https://aapkaustaad.com/">Academy website</a> · <a href="https://aapkaustaad.com/learning/">Learning platform</a> · <a href="https://github.com/Navid-Ishaq/aapkaustaad-website">Source repository</a></p>
+<h2 id="executive-summary">Executive summary</h2>
+<p>I approached this project from the perspective of an educational business operator: how can an academy in Spain serve multilingual learners, manage enrolments, support teachers, reuse existing educational assets and scale its courses without repeatedly building new software or relying on manual processes?</p>
+<p>The first solution was a private student communication system. It evolved into a connected learning ecosystem with student onboarding, course administration, practice and mock examinations, multilingual teaching references, AI-assisted content generation and a browser-based teaching video studio. The existing public website also provides course discovery through a chatbot and an enquiry form with automatic acknowledgement.</p>
+<p>The distinguishing feature of this project is its development methodology. I defined business requirements, made product decisions, reviewed visual prototypes and tested workflows; Codex and subsequently ChatGPT assisted with architecture, implementation and iterative code patches. I applied and deployed the changes and provided feedback. The result is an example of human-led, AI-assisted product development rather than a claim of unaided software engineering.</p>
+<p>This case study describes the workflows as implemented or reported in our project discussions, supported by a selective source review. It does not claim independently audited security, measured business outcomes or comprehensive live verification.</p>
+<h2 id="1-the-business-problem">1. The business problem</h2>
+<p>AL-NOOR serves learners preparing for examinations and professional qualifications in Spain. Students have different language needs, study schedules and levels of confidence. Teachers must repeatedly explain difficult questions, distribute revision material and prepare educational videos. Administrators must manage enrolments, communication, time-limited access and a growing bank of course material.</p>
+<p>The design challenge was to make these activities part of a reusable system, without forcing staff to abandon familiar channels such as email, WhatsApp and YouTube or discard existing examination content.</p>
+<table>
+<thead>
+<tr>
+  <th>Stakeholder</th>
+  <th>Problem</th>
+  <th>Design objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Prospective student</td>
+  <td>Repeated questions about courses, fees and schedules</td>
+  <td>Self-service discovery and prompt acknowledgement</td>
+</tr>
+<tr>
+  <td>Enrolled student</td>
+  <td>Language barriers, fragmented support, limited practice opportunities</td>
+  <td>Personalised learning and group communication</td>
+</tr>
+<tr>
+  <td>Teacher</td>
+  <td>Repetitive explanations, screenshots and video preparation</td>
+  <td>Reusable content and streamlined teaching workflows</td>
+</tr>
+<tr>
+  <td>Administrator</td>
+  <td>Manual onboarding, access tracking and content uploads</td>
+  <td>Configurable policies and assisted operations</td>
+</tr>
+<tr>
+  <td>Academy</td>
+  <td>Growing data and additional courses</td>
+  <td>Maintainable, extensible architecture</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-the-starting-point-an-academy-controlled-student-community">2. The starting point: an academy-controlled student community</h2>
+<p>We began with private student chat rather than a full learning management system. Students log in to the academy website, enter their assigned group and exchange messages in a familiar WhatsApp-style interface. Teachers can participate and answer questions. Student accounts and group membership are managed through Supabase.</p>
+<p>Text messaging was supplemented with voice notes of up to two minutes, allowing students to express questions verbally when typing is inconvenient. The goal was to make communication accessible while retaining academy control over group membership.</p>
+<p>As the chat system grew, we considered data retention: storing every historical conversation indefinitely would increase storage needs. We added an administrator-controlled cleanup workflow that selects a cutoff date, requests confirmation and deletes older chat history while preserving newer conversations. This is a manual, confirmed retention operation, not a scheduled deletion service. Storage savings have not been measured; attachment cleanup and backup retention should be separately verified.</p>
+<h2 id="3-student-onboarding-and-lifecycle-management">3. Student onboarding and lifecycle management</h2>
+<p>Creating a student account involves more than a login. The administrator records the student's name and email, creates initial credentials, assigns a group and specifies access duration (for example, two or three months). This links enrolment to the services the student should receive.</p>
+<h3>Assisted welcome communication</h3>
+<p>The account-creation workflow prepares a welcome message using the enrolment details. Staff can edit the simple text, review the formatted version and copy it. The Gmail option opens the recipient's address; the administrator pastes the formatted content, adds the initial password using the dedicated copy control and sends from their own authorised account. The same welcome information can be copied into a WhatsApp workflow, or rendered as a downloadable JPG for manual attachment and sharing.</p>
+<p>This is assisted preparation and distribution, not fully automated email or WhatsApp sending. A future security enhancement is to replace emailed initial passwords with expiring activation links or another secure credential delivery mechanism.</p>
+<figure class="diagram"><figcaption>WORKFLOW 01 · Student onboarding</figcaption><div class="tools"><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="reset">Reset</button><span>Click a node to highlight its connections</span></div><div class="viewport"><div class="canvas"><svg width="320pt" height="498pt"
+ viewBox="0.00 0.00 319.50 498.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 480)">
+<title>G</title>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#dcebff" stroke="#2563eb" stroke-width="2" d="M175,-462C175,-462 94,-462 94,-462 88,-462 82,-456 82,-450 82,-450 82,-438 82,-438 82,-432 88,-426 94,-426 94,-426 175,-426 175,-426 181,-426 187,-432 187,-438 187,-438 187,-450 187,-450 187,-456 181,-462 175,-462"/>
+<text text-anchor="middle" x="134.5" y="-440.9" font-family="Arial" font-size="12.00" fill="#10203b">Create student</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#e0f7fa" stroke="#0891b2" stroke-width="2" d="M234,-391C234,-391 35,-391 35,-391 29,-391 23,-385 23,-379 23,-379 23,-367 23,-367 23,-361 29,-355 35,-355 35,-355 234,-355 234,-355 240,-355 246,-361 246,-367 246,-367 246,-379 246,-379 246,-385 240,-391 234,-391"/>
+<text text-anchor="middle" x="134.5" y="-369.9" font-family="Arial" font-size="12.00" fill="#10203b">Assign group and enrolment duration</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M134.5,-425.94C134.5,-417.8 134.5,-407.88 134.5,-398.91"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="137.13,-398.84 134.5,-391.34 131.88,-398.84 137.13,-398.84"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M231.5,-320C231.5,-320 37.5,-320 37.5,-320 31.5,-320 25.5,-314 25.5,-308 25.5,-308 25.5,-296 25.5,-296 25.5,-290 31.5,-284 37.5,-284 37.5,-284 231.5,-284 231.5,-284 237.5,-284 243.5,-290 243.5,-296 243.5,-296 243.5,-308 243.5,-308 243.5,-314 237.5,-320 231.5,-320"/>
+<text text-anchor="middle" x="134.5" y="-298.9" font-family="Arial" font-size="12.00" fill="#10203b">Prepare editable welcome message</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M134.5,-354.94C134.5,-346.8 134.5,-336.88 134.5,-327.91"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="137.13,-327.84 134.5,-320.34 131.88,-327.84 137.13,-327.84"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M102,-249C102,-249 13,-249 13,-249 7,-249 1,-243 1,-237 1,-237 1,-225 1,-225 1,-219 7,-213 13,-213 13,-213 102,-213 102,-213 108,-213 114,-219 114,-225 114,-225 114,-237 114,-237 114,-243 108,-249 102,-249"/>
+<text text-anchor="middle" x="57.5" y="-227.9" font-family="Arial" font-size="12.00" fill="#10203b">Formatted email</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M115.47,-283.94C105.47,-274.99 93.1,-263.9 82.36,-254.27"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="83.92,-252.15 76.58,-249.1 80.42,-256.06 83.92,-252.15"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#ffe4eb" stroke="#db2777" stroke-width="2" d="M271.5,-249C271.5,-249 151.5,-249 151.5,-249 145.5,-249 139.5,-243 139.5,-237 139.5,-237 139.5,-225 139.5,-225 139.5,-219 145.5,-213 151.5,-213 151.5,-213 271.5,-213 271.5,-213 277.5,-213 283.5,-219 283.5,-225 283.5,-225 283.5,-237 283.5,-237 283.5,-243 277.5,-249 271.5,-249"/>
+<text text-anchor="middle" x="211.5" y="-227.9" font-family="Arial" font-size="12.00" fill="#10203b">WhatsApp text or JPG</text>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M153.53,-283.94C163.53,-274.99 175.9,-263.9 186.64,-254.27"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="188.58,-256.06 192.42,-249.1 185.08,-252.15 188.58,-256.06"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M199,-178C199,-178 70,-178 70,-178 64,-178 58,-172 58,-166 58,-166 58,-154 58,-154 58,-148 64,-142 70,-142 70,-142 199,-142 199,-142 205,-142 211,-148 211,-154 211,-154 211,-166 211,-166 211,-172 205,-178 199,-178"/>
+<text text-anchor="middle" x="134.5" y="-156.9" font-family="Arial" font-size="12.00" fill="#10203b">Staff reviews and sends</text>
+</g>
+<!-- D&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M76.53,-212.94C86.53,-203.99 98.9,-192.9 109.64,-183.27"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="111.58,-185.06 115.42,-178.1 108.08,-181.15 111.58,-185.06"/>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge6" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M192.47,-212.94C182.47,-203.99 170.1,-192.9 159.36,-183.27"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="160.92,-181.15 153.58,-178.1 157.42,-185.06 160.92,-181.15"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M175.5,-107C175.5,-107 93.5,-107 93.5,-107 87.5,-107 81.5,-101 81.5,-95 81.5,-95 81.5,-83 81.5,-83 81.5,-77 87.5,-71 93.5,-71 93.5,-71 175.5,-71 175.5,-71 181.5,-71 187.5,-77 187.5,-83 187.5,-83 187.5,-95 187.5,-95 187.5,-101 181.5,-107 175.5,-107"/>
+<text text-anchor="middle" x="134.5" y="-85.9" font-family="Arial" font-size="12.00" fill="#10203b">Student logs in</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge7" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M134.5,-141.94C134.5,-133.8 134.5,-123.88 134.5,-114.91"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="137.13,-114.84 134.5,-107.34 131.88,-114.84 137.13,-114.84"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M111,-36C111,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 111,0 111,0 117,0 123,-6 123,-12 123,-12 123,-24 123,-24 123,-30 117,-36 111,-36"/>
+<text text-anchor="middle" x="61.5" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Private group chat</text>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge8" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M116.46,-70.94C106.98,-61.99 95.25,-50.9 85.07,-41.27"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="86.84,-39.34 79.59,-36.1 83.24,-43.16 86.84,-39.34"/>
+</g>
+<!-- I -->
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M256.5,-36C256.5,-36 160.5,-36 160.5,-36 154.5,-36 148.5,-30 148.5,-24 148.5,-24 148.5,-12 148.5,-12 148.5,-6 154.5,0 160.5,0 160.5,0 256.5,0 256.5,0 262.5,0 268.5,-6 268.5,-12 268.5,-12 268.5,-24 268.5,-24 268.5,-30 262.5,-36 256.5,-36"/>
+<text text-anchor="middle" x="208.5" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Learning platform</text>
+</g>
+<!-- G&#45;&gt;I -->
+<g id="edge9" class="edge">
+<title>G&#45;&gt;I</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M152.79,-70.94C162.4,-61.99 174.29,-50.9 184.61,-41.27"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="186.47,-43.13 190.16,-36.1 182.89,-39.29 186.47,-43.13"/>
+</g>
+</g>
+</svg>
+</div></div></figure>
+
+<h3>Access policies and administrator control</h3>
+<p>We separated enrolment expiry from inactivity suspension. The administrator can grant access for a specified period and configure an inactivity threshold, such as five or seven days. If the learner does not use the platform within the configured interval, access can be suspended even if the enrolment period has not expired. The student must contact the academy for reactivation. The administrator can also manually suspend, reactivate or delete accounts as appropriate.</p>
+<p>The objective is to support regular study and give the academy opportunities to follow up with inactive learners. This is policy-based access control rather than merely a login screen. Automatic inactivity enforcement may occur when the relevant access check runs; it is not represented as a continuously running background scheduler.</p>
+<figure class="diagram"><figcaption>WORKFLOW 02 · Access policy decision tree</figcaption><div class="tools"><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="reset">Reset</button><span>Click a node to highlight its connections</span></div><div class="viewport"><div class="canvas"><svg width="709pt" height="509pt"
+ viewBox="0.00 0.00 709.00 509.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 491)">
+<title>G</title>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#dcebff" stroke="#2563eb" stroke-width="2" d="M580,-473C580,-473 447,-473 447,-473 441,-473 435,-467 435,-461 435,-461 435,-449 435,-449 435,-443 441,-437 447,-437 447,-437 580,-437 580,-437 586,-437 592,-443 592,-449 592,-449 592,-461 592,-461 592,-467 586,-473 580,-473"/>
+<text text-anchor="middle" x="513.5" y="-451.9" font-family="Arial" font-size="12.00" fill="#10203b">Student requests access</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M361.9,-396.93C361.9,-396.93 268.1,-372.07 268.1,-372.07 262.3,-370.54 262.3,-367.46 268.1,-365.93 268.1,-365.93 361.9,-341.07 361.9,-341.07 367.7,-339.54 379.3,-339.54 385.1,-341.07 385.1,-341.07 478.9,-365.93 478.9,-365.93 484.7,-367.46 484.7,-370.54 478.9,-372.07 478.9,-372.07 385.1,-396.93 385.1,-396.93 379.3,-398.46 367.7,-398.46 361.9,-396.93"/>
+<text text-anchor="middle" x="373.5" y="-365.9" font-family="Arial" font-size="12.00" fill="#10203b">Enrolment valid?</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M484.83,-436.8C464.66,-424.7 437.36,-408.32 414.84,-394.81"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="416.11,-392.5 408.33,-390.9 413.41,-397.01 416.11,-392.5"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#ffe4eb" stroke="#db2777" stroke-width="2" d="M93,-278C93,-278 12,-278 12,-278 6,-278 0,-272 0,-266 0,-266 0,-254 0,-254 0,-248 6,-242 12,-242 12,-242 93,-242 93,-242 99,-242 105,-248 105,-254 105,-254 105,-266 105,-266 105,-272 99,-278 93,-278"/>
+<text text-anchor="middle" x="52.5" y="-256.9" font-family="Arial" font-size="12.00" fill="#10203b">Access denied</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M320.46,-352.05C245.47,-329.49 117.5,-291 117.5,-291 117.5,-291 108.17,-286.7 96.59,-281.35"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="97.47,-278.86 89.56,-278.1 95.27,-283.63 97.47,-278.86"/>
+<text text-anchor="middle" x="215" y="-312" font-family="Arial" font-size="10.00" fill="#334155">No</text>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M361.6,-289.48C361.6,-289.48 142.4,-261.52 142.4,-261.52 136.45,-260.76 136.45,-259.24 142.4,-258.48 142.4,-258.48 361.6,-230.52 361.6,-230.52 367.55,-229.76 379.45,-229.76 385.4,-230.52 385.4,-230.52 604.6,-258.48 604.6,-258.48 610.55,-259.24 610.55,-260.76 604.6,-261.52 604.6,-261.52 385.4,-289.48 385.4,-289.48 379.45,-290.24 367.55,-290.24 361.6,-289.48"/>
+<text text-anchor="middle" x="373.5" y="-256.9" font-family="Arial" font-size="12.00" fill="#10203b">Inactivity or suspension policy triggered?</text>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M373.5,-337.91C373.5,-325.83 373.5,-311.77 373.5,-298.99"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="376.13,-298.74 373.5,-291.24 370.88,-298.74 376.13,-298.74"/>
+<text text-anchor="middle" x="382" y="-312" font-family="Arial" font-size="10.00" fill="#334155">Yes</text>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M433.5,-182C433.5,-182 313.5,-182 313.5,-182 307.5,-182 301.5,-176 301.5,-170 301.5,-170 301.5,-158 301.5,-158 301.5,-152 307.5,-146 313.5,-146 313.5,-146 433.5,-146 433.5,-146 439.5,-146 445.5,-152 445.5,-158 445.5,-158 445.5,-170 445.5,-170 445.5,-176 439.5,-182 433.5,-182"/>
+<text text-anchor="middle" x="373.5" y="-160.9" font-family="Arial" font-size="12.00" fill="#10203b">Allow learning access</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M373.5,-229C373.5,-216.31 373.5,-201.7 373.5,-189.65"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="376.13,-189.65 373.5,-182.15 370.88,-189.65 376.13,-189.65"/>
+<text text-anchor="middle" x="380" y="-203" font-family="Arial" font-size="10.00" fill="#334155">No</text>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#ffe4eb" stroke="#db2777" stroke-width="2" d="M587.5,-182C587.5,-182 483.5,-182 483.5,-182 477.5,-182 471.5,-176 471.5,-170 471.5,-170 471.5,-158 471.5,-158 471.5,-152 477.5,-146 483.5,-146 483.5,-146 587.5,-146 587.5,-146 593.5,-146 599.5,-152 599.5,-158 599.5,-158 599.5,-170 599.5,-170 599.5,-176 593.5,-182 587.5,-182"/>
+<text text-anchor="middle" x="535.5" y="-160.9" font-family="Arial" font-size="12.00" fill="#10203b">Access suspended</text>
+</g>
+<!-- D&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M416.06,-234.3C441.94,-219.29 474.63,-200.32 499.27,-186.02"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="500.82,-188.16 505.99,-182.12 498.19,-183.62 500.82,-188.16"/>
+<text text-anchor="middle" x="483" y="-203" font-family="Arial" font-size="10.00" fill="#334155">Yes</text>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M601.5,-109C601.5,-109 485.5,-109 485.5,-109 479.5,-109 473.5,-103 473.5,-97 473.5,-97 473.5,-85 473.5,-85 473.5,-79 479.5,-73 485.5,-73 485.5,-73 601.5,-73 601.5,-73 607.5,-73 613.5,-79 613.5,-85 613.5,-85 613.5,-97 613.5,-97 613.5,-103 607.5,-109 601.5,-109"/>
+<text text-anchor="middle" x="543.5" y="-87.9" font-family="Arial" font-size="12.00" fill="#10203b">Contact administrator</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M537.44,-145.81C538.42,-137.09 539.63,-126.34 540.71,-116.75"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="543.35,-116.78 541.58,-109.03 538.13,-116.19 543.35,-116.78"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M661,-36C661,-36 536,-36 536,-36 530,-36 524,-30 524,-24 524,-24 524,-12 524,-12 524,-6 530,0 536,0 536,0 661,0 661,0 667,0 673,-6 673,-12 673,-12 673,-24 673,-24 673,-30 667,-36 661,-36"/>
+<text text-anchor="middle" x="598.5" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Authorised reactivation</text>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M556.81,-72.81C563.98,-63.57 572.9,-52.04 580.66,-42.03"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="582.79,-43.57 585.31,-36.03 578.64,-40.35 582.79,-43.57"/>
+</g>
+<!-- H&#45;&gt;A -->
+<g id="edge8" class="edge">
+<title>H&#45;&gt;A</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M612.06,-36.19C628.63,-57.2 654.5,-90 654.5,-90 654.5,-370 654.5,-370 654.5,-370 654.5,-370 590.64,-408.04 548.87,-432.93"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="547.47,-430.7 542.37,-436.8 550.16,-435.22 547.47,-430.7"/>
+</g>
+</g>
+</svg>
+</div></div></figure>
+
+<h2 id="4-reusing-existing-educational-assets-xml-to-json-migration">4. Reusing existing educational assets: XML to JSON migration</h2>
+<p>The academy already had tests in XML format. Recreating the question bank manually would have wasted existing work. We developed a conversion workflow to transform the source material into the JSON structure used by the learning platform, retaining questions, answer options, correct-answer references, feedback and images where present.</p>
+<p>Initially, a PowerShell command named <code>test</code> launched a graphical interface for uploading an individual test. We then identified a scaling problem: if there were 100 tests, the administrator would have to repeat the same process 100 times. A second command, <code>bulk</code>, introduced a folder-selection GUI for processing many tests in a single workflow. The authorised operator supplies the required Supabase credentials and confirms the upload; the tests are stored in Supabase.</p>
+<figure class="diagram"><figcaption>WORKFLOW 03 · XML-to-JSON migration</figcaption><div class="tools"><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="reset">Reset</button><span>Click a node to highlight its connections</span></div><div class="viewport"><div class="canvas"><svg width="1234pt" height="133pt"
+ viewBox="0.00 0.00 1234.00 133.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 115)">
+<title>G</title>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#dcebff" stroke="#2563eb" stroke-width="2" d="M112,-66C112,-66 12,-66 12,-66 6,-66 0,-60 0,-54 0,-54 0,-42 0,-42 0,-36 6,-30 12,-30 12,-30 112,-30 112,-30 118,-30 124,-36 124,-42 124,-42 124,-54 124,-54 124,-60 118,-66 112,-66"/>
+<text text-anchor="middle" x="62" y="-44.9" font-family="Arial" font-size="12.00" fill="#10203b">Existing XML tests</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#e0f7fa" stroke="#0891b2" stroke-width="2" d="M339,-66C339,-66 171,-66 171,-66 165,-66 159,-60 159,-54 159,-54 159,-42 159,-42 159,-36 165,-30 171,-30 171,-30 339,-30 339,-30 345,-30 351,-36 351,-42 351,-42 351,-54 351,-54 351,-60 345,-66 339,-66"/>
+<text text-anchor="middle" x="255" y="-44.9" font-family="Arial" font-size="12.00" fill="#10203b">Conversion to structured JSON</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M124.22,-48C132.83,-48 141.87,-48 151,-48"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="151.18,-50.63 158.68,-48 151.18,-45.38 151.18,-50.63"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M473.55,-75.41C473.55,-75.41 397.45,-51.59 397.45,-51.59 391.73,-49.79 391.73,-46.21 397.45,-44.41 397.45,-44.41 473.55,-20.59 473.55,-20.59 479.27,-18.79 490.73,-18.79 496.45,-20.59 496.45,-20.59 572.55,-44.41 572.55,-44.41 578.27,-46.21 578.27,-49.79 572.55,-51.59 572.55,-51.59 496.45,-75.41 496.45,-75.41 490.73,-77.21 479.27,-77.21 473.55,-75.41"/>
+<text text-anchor="middle" x="485" y="-44.9" font-family="Arial" font-size="12.00" fill="#10203b">Upload mode</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M351.04,-48C360.01,-48 369.15,-48 378.21,-48"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="378.31,-50.63 385.81,-48 378.31,-45.38 378.31,-50.63"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M714.5,-97C714.5,-97 631.5,-97 631.5,-97 625.5,-97 619.5,-91 619.5,-85 619.5,-85 619.5,-73 619.5,-73 619.5,-67 625.5,-61 631.5,-61 631.5,-61 714.5,-61 714.5,-61 720.5,-61 726.5,-67 726.5,-73 726.5,-73 726.5,-85 726.5,-85 726.5,-91 720.5,-97 714.5,-97"/>
+<text text-anchor="middle" x="673" y="-75.9" font-family="Arial" font-size="12.00" fill="#10203b">Single test GUI</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M550.01,-58.67C570.04,-62.01 592.07,-65.68 611.83,-68.97"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="611.46,-71.57 619.28,-70.21 612.32,-66.39 611.46,-71.57"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M715,-36C715,-36 631,-36 631,-36 625,-36 619,-30 619,-24 619,-24 619,-12 619,-12 619,-6 625,0 631,0 631,0 715,0 715,0 721,0 727,-6 727,-12 727,-12 727,-24 727,-24 727,-30 721,-36 715,-36"/>
+<text text-anchor="middle" x="673" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Bulk folder GUI</text>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M550.79,-37.55C570.41,-34.38 591.89,-30.92 611.24,-27.8"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="611.83,-30.36 618.82,-26.58 611,-25.18 611.83,-30.36"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#ffe4eb" stroke="#db2777" stroke-width="2" d="M903,-66C903,-66 774,-66 774,-66 768,-66 762,-60 762,-54 762,-54 762,-42 762,-42 762,-36 768,-30 774,-30 774,-30 903,-30 903,-30 909,-30 915,-36 915,-42 915,-42 915,-54 915,-54 915,-60 909,-66 903,-66"/>
+<text text-anchor="middle" x="838.5" y="-44.9" font-family="Arial" font-size="12.00" fill="#10203b">Authorised confirmation</text>
+</g>
+<!-- D&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M726.63,-69.02C735.47,-67.34 744.83,-65.57 754.22,-63.79"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="754.87,-66.34 761.75,-62.36 753.89,-61.18 754.87,-66.34"/>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge6" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M727.08,-27.74C735.84,-29.35 745.1,-31.05 754.38,-32.75"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="753.97,-35.34 761.82,-34.11 754.91,-30.18 753.97,-35.34"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M1019,-66C1019,-66 962,-66 962,-66 956,-66 950,-60 950,-54 950,-54 950,-42 950,-42 950,-36 956,-30 962,-30 962,-30 1019,-30 1019,-30 1025,-30 1031,-36 1031,-42 1031,-42 1031,-54 1031,-54 1031,-60 1025,-66 1019,-66"/>
+<text text-anchor="middle" x="990.5" y="-44.9" font-family="Arial" font-size="12.00" fill="#10203b">Supabase</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge7" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M915.38,-48C924.5,-48 933.61,-48 942.16,-48"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="942.34,-50.63 949.84,-48 942.34,-45.38 942.34,-50.63"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M1186,-66C1186,-66 1078,-66 1078,-66 1072,-66 1066,-60 1066,-54 1066,-54 1066,-42 1066,-42 1066,-36 1072,-30 1078,-30 1078,-30 1186,-30 1186,-30 1192,-30 1198,-36 1198,-42 1198,-42 1198,-54 1198,-54 1198,-60 1192,-66 1186,-66"/>
+<text text-anchor="middle" x="1132" y="-44.9" font-family="Arial" font-size="12.00" fill="#10203b">Review and publish</text>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge8" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M1031.1,-48C1039.68,-48 1049.02,-48 1058.42,-48"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="1058.46,-50.63 1065.96,-48 1058.46,-45.38 1058.46,-50.63"/>
+</g>
+</g>
+</svg>
+</div></div></figure>
+
+<p>The verification described here includes operator confirmation and review. The exact coverage of automated validation and post-upload reconciliation has not been independently audited. The service-role key is a privileged secret and must never appear in public frontend code, portfolio screenshots or this document. The upload tooling should remain restricted to authorised operators.</p>
+<h2 id="5-course-and-test-administration">5. Course and test administration</h2>
+<p>We designed the learning platform around reusable courses instead of hard-coding a single examination. The administrator can create courses, add tests, publish them for students, move or copy tests between courses and delete unnecessary tests. Copying is particularly useful when educational content is applicable to more than one programme.</p>
+<p>Driving Theory tests are already present in the new platform. The academy also holds existing examination material for Taxi Barcelona, Taxi Madrid, Taxi Valencia and VTC Madrid. These are candidates for migration: create the course, convert/import the existing tests as needed, verify and publish. They are not represented as already fully migrated or live in the new platform.</p>
+<figure class="diagram"><figcaption>WORKFLOW 04 · Reusable course platform</figcaption><div class="tools"><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="reset">Reset</button><span>Click a node to highlight its connections</span></div><div class="viewport"><div class="canvas"><svg width="1134pt" height="214pt"
+ viewBox="0.00 0.00 1134.00 214.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 196)">
+<title>G</title>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#dcebff" stroke="#2563eb" stroke-width="2" d="M634,-107C634,-107 424,-107 424,-107 418,-107 412,-101 412,-95 412,-95 412,-83 412,-83 412,-77 418,-71 424,-71 424,-71 634,-71 634,-71 640,-71 646,-77 646,-83 646,-83 646,-95 646,-95 646,-101 640,-107 634,-107"/>
+<text text-anchor="middle" x="529" y="-85.9" font-family="Arial" font-size="12.00" fill="#10203b">Reusable AL&#45;NOOR Learning Platform</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M144,-36C144,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 144,0 144,0 150,0 156,-6 156,-12 156,-12 156,-24 156,-24 156,-30 150,-36 144,-36"/>
+<text text-anchor="middle" x="78" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Driving Theory &#45; existing</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M411.62,-71.05C306.57,-55.87 169,-36 169,-36 169,-36 167.24,-35.67 164.2,-35.1"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="164.2,-32.43 156.35,-33.64 163.24,-37.59 164.2,-32.43"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M390.5,-36C390.5,-36 193.5,-36 193.5,-36 187.5,-36 181.5,-30 181.5,-24 181.5,-24 181.5,-12 181.5,-12 181.5,-6 187.5,0 193.5,0 193.5,0 390.5,0 390.5,0 396.5,0 402.5,-6 402.5,-12 402.5,-12 402.5,-24 402.5,-24 402.5,-30 396.5,-36 390.5,-36"/>
+<text text-anchor="middle" x="292" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Taxi Barcelona &#45; migration candidate</text>
+</g>
+<!-- A&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M470.42,-70.94C436.38,-61.03 393.38,-48.52 358.13,-38.25"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="358.67,-35.68 350.73,-36.1 357.2,-40.72 358.67,-35.68"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M618.5,-36C618.5,-36 439.5,-36 439.5,-36 433.5,-36 427.5,-30 427.5,-24 427.5,-24 427.5,-12 427.5,-12 427.5,-6 433.5,0 439.5,0 439.5,0 618.5,0 618.5,0 624.5,0 630.5,-6 630.5,-12 630.5,-12 630.5,-24 630.5,-24 630.5,-30 624.5,-36 618.5,-36"/>
+<text text-anchor="middle" x="529" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Taxi Madrid &#45; migration candidate</text>
+</g>
+<!-- A&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>A&#45;&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M529,-70.94C529,-62.8 529,-52.88 529,-43.91"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="531.63,-43.84 529,-36.34 526.38,-43.84 531.63,-43.84"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M855,-36C855,-36 667,-36 667,-36 661,-36 655,-30 655,-24 655,-24 655,-12 655,-12 655,-6 661,0 667,0 667,0 855,0 855,0 861,0 867,-6 867,-12 867,-12 867,-24 867,-24 867,-30 861,-36 855,-36"/>
+<text text-anchor="middle" x="761" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Taxi Valencia &#45; migration candidate</text>
+</g>
+<!-- A&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>A&#45;&gt;E</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M586.35,-70.94C619.67,-61.03 661.76,-48.52 696.26,-38.25"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="697.07,-40.75 703.51,-36.1 695.57,-35.72 697.07,-40.75"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M1086,-36C1086,-36 904,-36 904,-36 898,-36 892,-30 892,-24 892,-24 892,-12 892,-12 892,-6 898,0 904,0 904,0 1086,0 1086,0 1092,0 1098,-6 1098,-12 1098,-12 1098,-24 1098,-24 1098,-30 1092,-36 1086,-36"/>
+<text text-anchor="middle" x="995" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">VTC Madrid &#45; migration candidate</text>
+</g>
+<!-- A&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>A&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M643.89,-70.99C717.09,-60.15 811.43,-46.18 883.89,-35.45"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="884.68,-37.99 891.72,-34.29 883.91,-32.79 884.68,-37.99"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#e0f7fa" stroke="#0891b2" stroke-width="2" d="M633.5,-178C633.5,-178 424.5,-178 424.5,-178 418.5,-178 412.5,-172 412.5,-166 412.5,-166 412.5,-154 412.5,-154 412.5,-148 418.5,-142 424.5,-142 424.5,-142 633.5,-142 633.5,-142 639.5,-142 645.5,-148 645.5,-154 645.5,-154 645.5,-166 645.5,-166 645.5,-172 639.5,-178 633.5,-178"/>
+<text text-anchor="middle" x="529" y="-156.9" font-family="Arial" font-size="12.00" fill="#10203b">Shared assessment and teaching tools</text>
+</g>
+<!-- G&#45;&gt;A -->
+<g id="edge6" class="edge">
+<title>G&#45;&gt;A</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M529,-141.94C529,-133.8 529,-123.88 529,-114.91"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="531.63,-114.84 529,-107.34 526.38,-114.84 531.63,-114.84"/>
+</g>
+</g>
+</svg>
+</div></div></figure>
+
+<p>The business principle is <strong>build once, reuse across educational programmes</strong>. Course-specific explanations and videos still require preparation where unavailable.</p>
+<h2 id="6-personalised-learning-and-assessment">6. Personalised learning and assessment</h2>
+<p>Students use practice and examination modes to prepare for their assessments. The platform separates the student's permitted question language from the teacher's display preferences. An English-only learner receives English questions; a Spanish-only learner receives Spanish questions. Both may receive common Urdu and Roman Urdu learning references and four-language vocabulary. Where authorised, both question languages can be available.</p>
+<p>Teachers can display English and Spanish simultaneously using checkboxes, allowing a mixed-language classroom to study the same question together. This avoids separate applications or separate teaching sessions merely because of language preference.</p>
+<h3>Smart option shuffling</h3>
+<p>Repeated practice can encourage memorisation of the position of an answer rather than its meaning. We introduced the option to shuffle A, B and C answer positions across fresh attempts or question presentations, while preserving the identity of the correct answer and alignment between languages. The design must keep an active attempt's mapping consistent for grading, review and translations. Admin and teacher use cases were also addressed.</p>
+<p>Illustrative example (not a screenshot):</p>
+<table>
+<thead>
+<tr>
+  <th>Option</th>
+  <th>First presentation</th>
+  <th>Later presentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>Reaction distance (correct)</td>
+  <td>Braking distance</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>Following distance</td>
+  <td>Reaction distance (correct)</td>
+</tr>
+<tr>
+  <td>C</td>
+  <td>Braking distance</td>
+  <td>Following distance</td>
+</tr>
+</tbody>
+</table>
+<p>The educational objective is understanding rather than positional memorisation. No measured learning improvement is claimed. Active examination access should protect answer-revealing material; practice can provide language support before answering and explanations after the relevant answer reveal.</p>
+<h2 id="7-teacher-empowerment-question-level-content-management">7. Teacher empowerment: question-level content management</h2>
+<p>A teacher should not need a developer every time a question requires a correction or an explanation needs improvement. We introduced a dedicated MCQ Editor that allows authorised staff to edit question text, options, correct-answer information and General Feedback. Existing feedback can also supply context for AI-assisted content preparation.</p>
+<p>This separates educational content management from software development and allows subject-matter experts to maintain the question bank directly. Changes to regulated examination content should be checked against reliable sources by the teacher.</p>
+<h2 id="8-human-in-the-loop-ai-content-generation">8. Human-in-the-loop AI content generation</h2>
+<p>Writing a translation, explanation and vocabulary list for each MCQ is repetitive. Rather than introduce a mandatory paid AI API, we designed a provider-flexible workflow around the Ask AI button in the editor.</p>
+<ol>
+<li>Select the relevant question and open the AI prompt tool.</li>
+<li>Copy the structured prompt containing the question, options, supplied correct answer, course context and available feedback.</li>
+<li>If the question includes a traffic sign or other necessary image, use the image-copy facility and provide it to a compatible AI tool alongside the prompt.</li>
+<li>Paste the prompt into ChatGPT or another suitable tool. The prompt asks for a readable preview and structured JSON.</li>
+<li>Review the generated Urdu-script and Roman Urdu translations of the full question and options, three concise teaching points, memorable learning tip and vocabulary in English, Spanish, Urdu and Roman Urdu.</li>
+<li>Review four topic-first YouTube titles covering English/Urdu, English/Punjabi, Spanish/Urdu and Spanish/Punjabi presentation variants.</li>
+<li>Import the reviewed structured content into the platform using the teaching editor. The platform validates the structured format; the teacher remains responsible for factual and pedagogical accuracy.</li>
+</ol>
+<p>The prompt instructs the AI not to invent visual details or legal rules, to flag a potentially incorrect supplied answer rather than silently changing it, and to request necessary missing images. These safeguards are prompt instructions, not guarantees of AI accuracy.</p>
+<figure class="diagram"><figcaption>WORKFLOW 05 · Human-reviewed AI content</figcaption><div class="tools"><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="reset">Reset</button><span>Click a node to highlight its connections</span></div><div class="viewport"><div class="canvas"><svg width="547pt" height="546pt"
+ viewBox="0.00 0.00 546.50 546.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 528)">
+<title>G</title>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#dcebff" stroke="#2563eb" stroke-width="2" d="M348,-510C348,-510 283,-510 283,-510 277,-510 271,-504 271,-498 271,-498 271,-486 271,-486 271,-480 277,-474 283,-474 283,-474 348,-474 348,-474 354,-474 360,-480 360,-486 360,-486 360,-498 360,-498 360,-504 354,-510 348,-510"/>
+<text text-anchor="middle" x="315.5" y="-488.9" font-family="Arial" font-size="12.00" fill="#10203b">MCQ Editor</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#e0f7fa" stroke="#0891b2" stroke-width="2" d="M281.5,-437C281.5,-437 155.5,-437 155.5,-437 149.5,-437 143.5,-431 143.5,-425 143.5,-425 143.5,-413 143.5,-413 143.5,-407 149.5,-401 155.5,-401 155.5,-401 281.5,-401 281.5,-401 287.5,-401 293.5,-407 293.5,-413 293.5,-413 293.5,-425 293.5,-425 293.5,-431 287.5,-437 281.5,-437"/>
+<text text-anchor="middle" x="218.5" y="-415.9" font-family="Arial" font-size="12.00" fill="#10203b">Copy structured prompt</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M292.02,-473.81C278.79,-464.13 262.15,-451.95 248.05,-441.63"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="249.37,-439.34 241.76,-437.03 246.27,-443.58 249.37,-439.34"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#e0f7fa" stroke="#0891b2" stroke-width="2" d="M498.5,-437C498.5,-437 330.5,-437 330.5,-437 324.5,-437 318.5,-431 318.5,-425 318.5,-425 318.5,-413 318.5,-413 318.5,-407 324.5,-401 330.5,-401 330.5,-401 498.5,-401 498.5,-401 504.5,-401 510.5,-407 510.5,-413 510.5,-413 510.5,-425 510.5,-425 510.5,-431 504.5,-437 498.5,-437"/>
+<text text-anchor="middle" x="414.5" y="-415.9" font-family="Arial" font-size="12.00" fill="#10203b">Copy question image if needed</text>
+</g>
+<!-- A&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M339.21,-473.99C352.71,-464.32 369.75,-452.1 384.2,-441.73"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="386.07,-443.62 390.64,-437.11 383.01,-439.35 386.07,-443.62"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M357.5,-364C357.5,-364 273.5,-364 273.5,-364 267.5,-364 261.5,-358 261.5,-352 261.5,-352 261.5,-340 261.5,-340 261.5,-334 267.5,-328 273.5,-328 273.5,-328 357.5,-328 357.5,-328 363.5,-328 369.5,-334 369.5,-340 369.5,-340 369.5,-352 369.5,-352 369.5,-358 363.5,-364 357.5,-364"/>
+<text text-anchor="middle" x="315.5" y="-342.9" font-family="Arial" font-size="12.00" fill="#10203b">External AI tool</text>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M241.98,-400.81C255.21,-391.13 271.85,-378.95 285.95,-368.63"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="287.73,-370.58 292.24,-364.03 284.63,-366.34 287.73,-370.58"/>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M390.79,-400.99C377.29,-391.32 360.25,-379.1 345.8,-368.73"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="346.99,-366.35 339.36,-364.11 343.93,-370.62 346.99,-366.35"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M329,-291C329,-291 150,-291 150,-291 144,-291 138,-285 138,-279 138,-279 138,-267 138,-267 138,-261 144,-255 150,-255 150,-255 329,-255 329,-255 335,-255 341,-261 341,-267 341,-267 341,-279 341,-279 341,-285 335,-291 329,-291"/>
+<text text-anchor="middle" x="239.5" y="-269.9" font-family="Arial" font-size="12.00" fill="#10203b">Readable explanation and JSON</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge5" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M297.1,-327.81C286.93,-318.31 274.17,-306.39 263.25,-296.19"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="265,-294.23 257.73,-291.03 261.42,-298.07 265,-294.23"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M303.97,-214.69C303.97,-214.69 219.03,-190.31 219.03,-190.31 213.27,-188.66 213.27,-185.34 219.03,-183.69 219.03,-183.69 303.97,-159.31 303.97,-159.31 309.73,-157.66 321.27,-157.66 327.03,-159.31 327.03,-159.31 411.97,-183.69 411.97,-183.69 417.73,-185.34 417.73,-188.66 411.97,-190.31 411.97,-190.31 327.03,-214.69 327.03,-214.69 321.27,-216.34 309.73,-216.34 303.97,-214.69"/>
+<text text-anchor="middle" x="315.5" y="-183.9" font-family="Arial" font-size="12.00" fill="#10203b">Teacher review</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge6" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M255.25,-254.6C264.81,-244.02 277.28,-230.24 288.39,-217.96"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="290.64,-219.39 293.72,-212.07 286.74,-215.87 290.64,-219.39"/>
+</g>
+<!-- F&#45;&gt;D -->
+<g id="edge7" class="edge">
+<title>F&#45;&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M330.3,-214.1C340.97,-232.91 353.5,-255 353.5,-255 353.5,-255 353.5,-291 353.5,-291 353.5,-291 342.34,-306.86 332.11,-321.39"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="329.69,-320.27 327.52,-327.91 333.99,-323.29 329.69,-320.27"/>
+<text text-anchor="middle" x="369" y="-270.5" font-family="Arial" font-size="10.00" fill="#334155">Revise</text>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M409.5,-109C409.5,-109 221.5,-109 221.5,-109 215.5,-109 209.5,-103 209.5,-97 209.5,-97 209.5,-85 209.5,-85 209.5,-79 215.5,-73 221.5,-73 221.5,-73 409.5,-73 409.5,-73 415.5,-73 421.5,-79 421.5,-85 421.5,-85 421.5,-97 421.5,-97 421.5,-103 415.5,-109 409.5,-109"/>
+<text text-anchor="middle" x="315.5" y="-87.9" font-family="Arial" font-size="12.00" fill="#10203b">Validate and save teaching content</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge8" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M315.5,-156C315.5,-143.31 315.5,-128.7 315.5,-116.65"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="318.13,-116.65 315.5,-109.15 312.88,-116.65 318.13,-116.65"/>
+<text text-anchor="middle" x="334" y="-130" font-family="Arial" font-size="10.00" fill="#334155">Approve</text>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M195,-36C195,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 195,0 195,0 201,0 207,-6 207,-12 207,-12 207,-24 207,-24 207,-30 201,-36 195,-36"/>
+<text text-anchor="middle" x="103.5" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Roman Urdu and Urdu references</text>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge9" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M264.72,-72.99C233.74,-62.62 194.04,-49.32 161.78,-38.52"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="162.55,-36.01 154.6,-36.11 160.88,-40.98 162.55,-36.01"/>
+</g>
+<!-- I -->
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M387,-36C387,-36 244,-36 244,-36 238,-36 232,-30 232,-24 232,-24 232,-12 232,-12 232,-6 238,0 244,0 244,0 387,0 387,0 393,0 399,-6 399,-12 399,-12 399,-24 399,-24 399,-30 393,-36 387,-36"/>
+<text text-anchor="middle" x="315.5" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Four&#45;language vocabulary</text>
+</g>
+<!-- G&#45;&gt;I -->
+<g id="edge10" class="edge">
+<title>G&#45;&gt;I</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M315.5,-72.81C315.5,-64.09 315.5,-53.34 315.5,-43.75"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="318.13,-43.53 315.5,-36.03 312.88,-43.53 318.13,-43.53"/>
+</g>
+<!-- J -->
+<g id="node10" class="node">
+<title>J</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M497,-36C497,-36 436,-36 436,-36 430,-36 424,-30 424,-24 424,-24 424,-12 424,-12 424,-6 430,0 436,0 436,0 497,0 497,0 503,0 509,-6 509,-12 509,-12 509,-24 509,-24 509,-30 503,-36 497,-36"/>
+<text text-anchor="middle" x="466.5" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Video titles</text>
+</g>
+<!-- G&#45;&gt;J -->
+<g id="edge11" class="edge">
+<title>G&#45;&gt;J</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M351.67,-72.99C373.18,-62.88 400.59,-49.99 423.24,-39.34"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="424.43,-41.68 430.1,-36.11 422.2,-36.93 424.43,-41.68"/>
+</g>
+</g>
+</svg>
+</div></div></figure>
+
+<p>This is an example of prompt engineering, multimodal input, structured output and human validation integrated into a real business workflow. The AI is not directly publishing unreviewed content, and there is no claim that all questions have already been enriched.</p>
+<h2 id="9-one-click-educational-material-export">9. One-click educational material export</h2>
+<p>Teachers previously captured screenshots of important questions and shared them through WhatsApp. We simplified that existing habit by providing a Download JPG button for individual MCQs. The teacher can generate a downloadable image containing the question, options and correct answer, then share it with the class through WhatsApp.</p>
+<table>
+<thead>
+<tr>
+  <th>Before</th>
+  <th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Capture screenshot, crop if needed, save, share</td>
+  <td>Click Download JPG, share the generated file</td>
+</tr>
+</tbody>
+</table>
+<p>The design objective is to reduce friction without requiring teachers to abandon familiar communication channels. Final WhatsApp distribution is manual.</p>
+<h2 id="10-teaching-and-video-production-studio">10. Teaching and video production studio</h2>
+<p>We then considered how teachers could transform individual questions into reusable video lessons. The Create Video facility opens a browser-based teaching studio for an English or Spanish question. It provides a presentation-ready MCQ, answer reveal, display settings, full-screen mode, a demonstration section and a branded outro. The studio prepares the visual presentation; the teacher records using their recording workflow and manually uploads the finished video to YouTube. It is not an automatic video-generation, recording or upload service.</p>
+<h3>Distraction-free recording</h3>
+<p>We refined the user interface to avoid showing unnecessary controls during explanation. The answer control remains accessible; other studio controls are grouped in a compact menu. Selecting the question recording mode hides the display controls and requests browser fullscreen. Left/right navigation moves between the original question, the demonstration and the outro; browser support determines whether fullscreen can be entered.</p>
+<p>The middle demonstration uses a fixed medicine-related sample question. Its purpose is to demonstrate how a learner can open Roman Urdu (R), Urdu (U) and the information panel containing video links. This keeps the demonstration consistent regardless of the original question being recorded. The original question remains separate.</p>
+<p>The outro contains editable registration text, academy branding, the website address, and calls to subscribe, like and share. Urdu and Roman Urdu registration headlines are prominent. A separate promotional stage was removed from the recording flow to make it more concise.</p>
+<figure class="diagram"><figcaption>WORKFLOW 06 · Teaching and publishing loop</figcaption><div class="tools"><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="reset">Reset</button><span>Click a node to highlight its connections</span></div><div class="viewport"><div class="canvas"><svg width="1327pt" height="72pt"
+ viewBox="0.00 0.00 1327.00 72.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 54)">
+<title>G</title>
+<!-- Q -->
+<g id="node1" class="node">
+<title>Q</title>
+<path fill="#dcebff" stroke="#2563eb" stroke-width="2" d="M144,-36C144,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 144,0 144,0 150,0 156,-6 156,-12 156,-12 156,-24 156,-24 156,-30 150,-36 144,-36"/>
+<text text-anchor="middle" x="78" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Q: Explain original MCQ</text>
+</g>
+<!-- M -->
+<g id="node2" class="node">
+<title>M</title>
+<path fill="#e0f7fa" stroke="#0891b2" stroke-width="2" d="M365,-36C365,-36 203,-36 203,-36 197,-36 191,-30 191,-24 191,-24 191,-12 191,-12 191,-6 197,0 203,0 203,0 365,0 365,0 371,0 377,-6 377,-12 377,-12 377,-24 377,-24 377,-30 371,-36 365,-36"/>
+<text text-anchor="middle" x="284" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">M: Demonstrate learning tools</text>
+</g>
+<!-- Q&#45;&gt;M -->
+<g id="edge1" class="edge">
+<title>Q&#45;&gt;M</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M163.85,-18C170.22,-18 176.67,-18 183.12,-18"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="163.62,-15.38 156.12,-18 163.62,-20.63 163.62,-15.38"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="183.17,-20.63 190.67,-18 183.17,-15.38 183.17,-20.63"/>
+</g>
+<!-- O -->
+<g id="node3" class="node">
+<title>O</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M517,-36C517,-36 424,-36 424,-36 418,-36 412,-30 412,-24 412,-24 412,-12 412,-12 412,-6 418,0 424,0 424,0 517,0 517,0 523,0 529,-6 529,-12 529,-12 529,-24 529,-24 529,-30 523,-36 517,-36"/>
+<text text-anchor="middle" x="470.5" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">O: Branded outro</text>
+</g>
+<!-- M&#45;&gt;O -->
+<g id="edge2" class="edge">
+<title>M&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M384.99,-18C391.45,-18 397.86,-18 404.09,-18"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="384.75,-15.38 377.25,-18 384.75,-20.63 384.75,-15.38"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="404.38,-20.63 411.88,-18 404.38,-15.38 404.38,-20.63"/>
+</g>
+<!-- V -->
+<g id="node4" class="node">
+<title>V</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M719,-36C719,-36 576,-36 576,-36 570,-36 564,-30 564,-24 564,-24 564,-12 564,-12 564,-6 570,0 576,0 576,0 719,0 719,0 725,0 731,-6 731,-12 731,-12 731,-24 731,-24 731,-30 725,-36 719,-36"/>
+<text text-anchor="middle" x="647.5" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Teacher finishes recording</text>
+</g>
+<!-- O&#45;&gt;V -->
+<g id="edge3" class="edge">
+<title>O&#45;&gt;V</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M529.29,-18C537.92,-18 546.99,-18 556.1,-18"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="556.26,-20.63 563.76,-18 556.26,-15.38 556.26,-20.63"/>
+</g>
+<!-- Y -->
+<g id="node5" class="node">
+<title>Y</title>
+<path fill="#ffe4eb" stroke="#db2777" stroke-width="2" d="M910,-36C910,-36 778,-36 778,-36 772,-36 766,-30 766,-24 766,-24 766,-12 766,-12 766,-6 772,0 778,0 778,0 910,0 910,0 916,0 922,-6 922,-12 922,-12 922,-24 922,-24 922,-30 916,-36 910,-36"/>
+<text text-anchor="middle" x="844" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Manual YouTube upload</text>
+</g>
+<!-- V&#45;&gt;Y -->
+<g id="edge4" class="edge">
+<title>V&#45;&gt;Y</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M731.27,-18C740.23,-18 749.37,-18 758.36,-18"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="758.36,-20.63 765.86,-18 758.36,-15.38 758.36,-20.63"/>
+</g>
+<!-- L -->
+<g id="node6" class="node">
+<title>L</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M1097,-36C1097,-36 969,-36 969,-36 963,-36 957,-30 957,-24 957,-24 957,-12 957,-12 957,-6 963,0 969,0 969,0 1097,0 1097,0 1103,0 1109,-6 1109,-12 1109,-12 1109,-24 1109,-24 1109,-30 1103,-36 1097,-36"/>
+<text text-anchor="middle" x="1033" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Save video link to MCQ</text>
+</g>
+<!-- Y&#45;&gt;L -->
+<g id="edge5" class="edge">
+<title>Y&#45;&gt;L</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M922.14,-18C931.1,-18 940.27,-18 949.3,-18"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="949.35,-20.63 956.85,-18 949.34,-15.38 949.35,-20.63"/>
+</g>
+<!-- S -->
+<g id="node7" class="node">
+<title>S</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M1279,-36C1279,-36 1156,-36 1156,-36 1150,-36 1144,-30 1144,-24 1144,-24 1144,-12 1144,-12 1144,-6 1150,0 1156,0 1156,0 1279,0 1279,0 1285,0 1291,-6 1291,-12 1291,-12 1291,-24 1291,-24 1291,-30 1285,-36 1279,-36"/>
+<text text-anchor="middle" x="1217.5" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Students revisit lesson</text>
+</g>
+<!-- L&#45;&gt;S -->
+<g id="edge6" class="edge">
+<title>L&#45;&gt;S</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M1109.02,-18C1118.01,-18 1127.21,-18 1136.27,-18"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="1136.33,-20.63 1143.83,-18 1136.33,-15.38 1136.33,-20.63"/>
+</g>
+</g>
+</svg>
+</div></div></figure>
+
+<p>The teacher can associate up to four language-specific video variants with an individual question: English/Urdu, English/Punjabi, Spanish/Urdu and Spanish/Punjabi. Dedicated links and fallback/pending video states should be distinguished so students are not misled into thinking every question already has its own recorded explanation. The universal YouTube description and AI-generated title workflow assist content publishing.</p>
+<p>The resulting content loop connects teaching, video publishing and independent student revision. A question can become a reusable learning asset instead of being explained only once in class.</p>
+<h2 id="11-the-public-website-course-discovery-and-enquiries">11. The public website: course discovery and enquiries</h2>
+<p>The original academy website is also part of the wider business ecosystem. A public chatbot helps prospective students discover available courses and ask about fees, timings and other course information. Its goal is to reduce repetitive enquiries and provide immediate guidance. This case study does not claim a particular model, retrieval architecture or independently verified response accuracy for the chatbot.</p>
+<p>The website enquiry form allows a visitor to submit their details and select a course. The academy receives the enquiry by email and the visitor receives an automated confirmation. This is distinct from the assisted, manually sent welcome email after enrolment.</p>
+<figure class="diagram"><figcaption>WORKFLOW 07 · Customer enquiry to learning</figcaption><div class="tools"><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="reset">Reset</button><span>Click a node to highlight its connections</span></div><div class="viewport"><div class="canvas"><svg width="1594pt" height="133pt"
+ viewBox="0.00 0.00 1594.00 133.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 115)">
+<title>G</title>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#dcebff" stroke="#2563eb" stroke-width="2" d="M93,-66C93,-66 12,-66 12,-66 6,-66 0,-60 0,-54 0,-54 0,-42 0,-42 0,-36 6,-30 12,-30 12,-30 93,-30 93,-30 99,-30 105,-36 105,-42 105,-42 105,-54 105,-54 105,-60 99,-66 93,-66"/>
+<text text-anchor="middle" x="52.5" y="-44.9" font-family="Arial" font-size="12.00" fill="#10203b">Website visitor</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#e0f7fa" stroke="#0891b2" stroke-width="2" d="M311,-66C311,-66 152,-66 152,-66 146,-66 140,-60 140,-54 140,-54 140,-42 140,-42 140,-36 146,-30 152,-30 152,-30 311,-30 311,-30 317,-30 323,-36 323,-42 323,-42 323,-54 323,-54 323,-60 317,-66 311,-66"/>
+<text text-anchor="middle" x="231.5" y="-44.9" font-family="Arial" font-size="12.00" fill="#10203b">Course information or chatbot</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M105.17,-48C113.79,-48 122.97,-48 132.3,-48"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="132.3,-50.63 139.8,-48 132.3,-45.38 132.3,-50.63"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M440,-66C440,-66 370,-66 370,-66 364,-66 358,-60 358,-54 358,-54 358,-42 358,-42 358,-36 364,-30 370,-30 370,-30 440,-30 440,-30 446,-30 452,-36 452,-42 452,-42 452,-54 452,-54 452,-60 446,-66 440,-66"/>
+<text text-anchor="middle" x="405" y="-44.9" font-family="Arial" font-size="12.00" fill="#10203b">Enquiry form</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M323.02,-48C332.36,-48 341.63,-48 350.37,-48"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="350.41,-50.63 357.91,-48 350.41,-45.38 350.41,-50.63"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#ffe4eb" stroke="#db2777" stroke-width="2" d="M641,-97C641,-97 513,-97 513,-97 507,-97 501,-91 501,-85 501,-85 501,-73 501,-73 501,-67 507,-61 513,-61 513,-61 641,-61 641,-61 647,-61 653,-67 653,-73 653,-73 653,-85 653,-85 653,-91 647,-97 641,-97"/>
+<text text-anchor="middle" x="577" y="-75.9" font-family="Arial" font-size="12.00" fill="#10203b">Academy enquiry email</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M452,-56.39C464.82,-58.73 479.14,-61.34 493.37,-63.93"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="492.95,-66.52 500.79,-65.29 493.89,-61.36 492.95,-66.52"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M655,-36C655,-36 499,-36 499,-36 493,-36 487,-30 487,-24 487,-24 487,-12 487,-12 487,-6 493,0 499,0 499,0 655,0 655,0 661,0 667,-6 667,-12 667,-12 667,-24 667,-24 667,-30 661,-36 655,-36"/>
+<text text-anchor="middle" x="577" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Automatic acknowledgement</text>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M452,-39.88C460.54,-38.38 469.74,-36.75 479.15,-35.09"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="479.79,-37.64 486.72,-33.76 478.88,-32.47 479.79,-37.64"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M845,-97C845,-97 714,-97 714,-97 708,-97 702,-91 702,-85 702,-85 702,-73 702,-73 702,-67 708,-61 714,-61 714,-61 845,-61 845,-61 851,-61 857,-67 857,-73 857,-73 857,-85 857,-85 857,-91 851,-97 845,-97"/>
+<text text-anchor="middle" x="779.5" y="-75.9" font-family="Arial" font-size="12.00" fill="#10203b">Staff enrolment decision</text>
+</g>
+<!-- D&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M653.23,-79C666.64,-79 680.68,-79 694.32,-79"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="694.35,-81.63 701.85,-79 694.35,-76.38 694.35,-81.63"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M1119,-97C1119,-97 904,-97 904,-97 898,-97 892,-91 892,-85 892,-85 892,-73 892,-73 892,-67 898,-61 904,-61 904,-61 1119,-61 1119,-61 1125,-61 1131,-67 1131,-73 1131,-73 1131,-85 1131,-85 1131,-91 1125,-97 1119,-97"/>
+<text text-anchor="middle" x="1011.5" y="-75.9" font-family="Arial" font-size="12.00" fill="#10203b">Student account and welcome message</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M857.09,-79C865.87,-79 874.98,-79 884.2,-79"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="884.46,-81.63 891.96,-79 884.46,-76.38 884.46,-81.63"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#e0f7fa" stroke="#0891b2" stroke-width="2" d="M1322,-97C1322,-97 1178,-97 1178,-97 1172,-97 1166,-91 1166,-85 1166,-85 1166,-73 1166,-73 1166,-67 1172,-61 1178,-61 1178,-61 1322,-61 1322,-61 1328,-61 1334,-67 1334,-73 1334,-73 1334,-85 1334,-85 1334,-91 1328,-97 1322,-97"/>
+<text text-anchor="middle" x="1250" y="-75.9" font-family="Arial" font-size="12.00" fill="#10203b">Chat and learning platform</text>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M1131.1,-79C1140.19,-79 1149.28,-79 1158.15,-79"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="1158.39,-81.63 1165.89,-79 1158.39,-76.38 1158.39,-81.63"/>
+</g>
+<!-- I -->
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M1546,-97C1546,-97 1381,-97 1381,-97 1375,-97 1369,-91 1369,-85 1369,-85 1369,-73 1369,-73 1369,-67 1375,-61 1381,-61 1381,-61 1546,-61 1546,-61 1552,-61 1558,-67 1558,-73 1558,-73 1558,-85 1558,-85 1558,-91 1552,-97 1546,-97"/>
+<text text-anchor="middle" x="1463.5" y="-75.9" font-family="Arial" font-size="12.00" fill="#10203b">Practice and exam preparation</text>
+</g>
+<!-- H&#45;&gt;I -->
+<g id="edge8" class="edge">
+<title>H&#45;&gt;I</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M1334.29,-79C1343.14,-79 1352.21,-79 1361.23,-79"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="1361.3,-81.63 1368.8,-79 1361.3,-76.38 1361.3,-81.63"/>
+</g>
+</g>
+</svg>
+</div></div></figure>
+
+<h2 id="12-high-level-system-architecture">12. High-level system architecture</h2>
+<p>The following conceptual view shows the main functional boundaries. It is not a network topology or a complete security specification.</p>
+<figure class="diagram"><figcaption>WORKFLOW 08 · System architecture</figcaption><div class="tools"><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="reset">Reset</button><span>Click a node to highlight its connections</span></div><div class="viewport"><div class="canvas"><svg width="1037pt" height="498pt"
+ viewBox="0.00 0.00 1036.50 498.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 480)">
+<title>G</title>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#dcebff" stroke="#2563eb" stroke-width="2" d="M278.5,-462C278.5,-462 146.5,-462 146.5,-462 140.5,-462 134.5,-456 134.5,-450 134.5,-450 134.5,-438 134.5,-438 134.5,-432 140.5,-426 146.5,-426 146.5,-426 278.5,-426 278.5,-426 284.5,-426 290.5,-432 290.5,-438 290.5,-438 290.5,-450 290.5,-450 290.5,-456 284.5,-462 278.5,-462"/>
+<text text-anchor="middle" x="212.5" y="-440.9" font-family="Arial" font-size="12.00" fill="#10203b">Public academy website</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#e0f7fa" stroke="#0891b2" stroke-width="2" d="M173,-391C173,-391 12,-391 12,-391 6,-391 0,-385 0,-379 0,-379 0,-367 0,-367 0,-361 6,-355 12,-355 12,-355 173,-355 173,-355 179,-355 185,-361 185,-367 185,-367 185,-379 185,-379 185,-385 179,-391 173,-391"/>
+<text text-anchor="middle" x="92.5" y="-369.9" font-family="Arial" font-size="12.00" fill="#10203b">Chatbot and enquiry workflow</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M182.84,-425.94C166.54,-416.57 146.19,-404.87 128.93,-394.95"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="130.05,-392.56 122.24,-391.1 127.43,-397.11 130.05,-392.56"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#dcebff" stroke="#2563eb" stroke-width="2" d="M443,-391C443,-391 222,-391 222,-391 216,-391 210,-385 210,-379 210,-379 210,-367 210,-367 210,-361 216,-355 222,-355 222,-355 443,-355 443,-355 449,-355 455,-361 455,-367 455,-367 455,-379 455,-379 455,-385 449,-391 443,-391"/>
+<text text-anchor="middle" x="332.5" y="-369.9" font-family="Arial" font-size="12.00" fill="#10203b">Authenticated student and staff interfaces</text>
+</g>
+<!-- A&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M242.16,-425.94C258.46,-416.57 278.81,-404.87 296.07,-394.95"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="297.57,-397.11 302.76,-391.1 294.95,-392.56 297.57,-397.11"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#e0f7fa" stroke="#0891b2" stroke-width="2" d="M282,-178C282,-178 183,-178 183,-178 177,-178 171,-172 171,-166 171,-166 171,-154 171,-154 171,-148 177,-142 183,-142 183,-142 282,-142 282,-142 288,-142 294,-148 294,-154 294,-154 294,-166 294,-166 294,-172 288,-178 282,-178"/>
+<text text-anchor="middle" x="232.5" y="-156.9" font-family="Arial" font-size="12.00" fill="#10203b">Private group chat</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M324.32,-354.73C306.55,-317.24 264.39,-228.28 243.97,-185.21"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="246.24,-183.86 240.66,-178.21 241.5,-186.11 246.24,-183.86"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M565.5,-107C565.5,-107 425.5,-107 425.5,-107 419.5,-107 413.5,-101 413.5,-95 413.5,-95 413.5,-83 413.5,-83 413.5,-77 419.5,-71 425.5,-71 425.5,-71 565.5,-71 565.5,-71 571.5,-71 577.5,-77 577.5,-83 577.5,-83 577.5,-95 577.5,-95 577.5,-101 571.5,-107 565.5,-107"/>
+<text text-anchor="middle" x="495.5" y="-85.9" font-family="Arial" font-size="12.00" fill="#10203b">Learning and assessment</text>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M334.38,-354.71C340.19,-301.22 357.5,-142 357.5,-142 357.5,-142 404.09,-124.45 443.13,-109.74"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="444.22,-112.13 450.31,-107.03 442.37,-107.21 444.22,-112.13"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M645.5,-320C645.5,-320 513.5,-320 513.5,-320 507.5,-320 501.5,-314 501.5,-308 501.5,-308 501.5,-296 501.5,-296 501.5,-290 507.5,-284 513.5,-284 513.5,-284 645.5,-284 645.5,-284 651.5,-284 657.5,-290 657.5,-296 657.5,-296 657.5,-308 657.5,-308 657.5,-314 651.5,-320 645.5,-320"/>
+<text text-anchor="middle" x="579.5" y="-298.9" font-family="Arial" font-size="12.00" fill="#10203b">Admin and teacher tools</text>
+</g>
+<!-- C&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>C&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M393.56,-354.94C429.18,-344.99 474.21,-332.41 511.04,-322.12"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="511.77,-324.65 518.29,-320.1 510.36,-319.59 511.77,-324.65"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M705.5,-36C705.5,-36 447.5,-36 447.5,-36 441.5,-36 435.5,-30 435.5,-24 435.5,-24 435.5,-12 435.5,-12 435.5,-6 441.5,0 447.5,0 447.5,0 705.5,0 705.5,0 711.5,0 717.5,-6 717.5,-12 717.5,-12 717.5,-24 717.5,-24 717.5,-30 711.5,-36 705.5,-36"/>
+<text text-anchor="middle" x="576.5" y="-14.9" font-family="Arial" font-size="12.00" fill="#10203b">Supabase auth, database and backend services</text>
+</g>
+<!-- D&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>D&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M265.29,-141.82C314.18,-116.21 400.5,-71 400.5,-71 400.5,-71 461.4,-53.01 511.56,-38.19"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="512.42,-40.67 518.87,-36.03 510.93,-35.63 512.42,-40.67"/>
+</g>
+<!-- E&#45;&gt;G -->
+<g id="edge7" class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M515.52,-70.94C526.13,-61.9 539.29,-50.7 550.67,-41.01"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="552.42,-42.96 556.43,-36.1 549.02,-38.96 552.42,-42.96"/>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge8" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M595.22,-283.97C609.22,-268.81 627.5,-249 627.5,-249 627.5,-249 632.5,-178 632.5,-178 632.5,-178 632.5,-142 632.5,-142 632.5,-142 603.89,-79.16 587.57,-43.31"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="589.78,-41.84 584.29,-36.1 585.01,-44.02 589.78,-41.84"/>
+</g>
+<!-- I -->
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#ffe4eb" stroke="#db2777" stroke-width="2" d="M988.5,-249C988.5,-249 708.5,-249 708.5,-249 702.5,-249 696.5,-243 696.5,-237 696.5,-237 696.5,-225 696.5,-225 696.5,-219 702.5,-213 708.5,-213 708.5,-213 988.5,-213 988.5,-213 994.5,-213 1000.5,-219 1000.5,-225 1000.5,-225 1000.5,-237 1000.5,-237 1000.5,-243 994.5,-249 988.5,-249"/>
+<text text-anchor="middle" x="848.5" y="-227.9" font-family="Arial" font-size="12.00" fill="#10203b">External AI via reviewed prompt and JSON workflow</text>
+</g>
+<!-- F&#45;&gt;I -->
+<g id="edge10" class="edge">
+<title>F&#45;&gt;I</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M645.99,-283.94C684.95,-273.95 734.25,-261.31 774.44,-251"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="775.23,-253.51 781.84,-249.1 773.92,-248.42 775.23,-253.51"/>
+</g>
+<!-- J -->
+<g id="node10" class="node">
+<title>J</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M603.5,-249C603.5,-249 397.5,-249 397.5,-249 391.5,-249 385.5,-243 385.5,-237 385.5,-237 385.5,-225 385.5,-225 385.5,-219 391.5,-213 397.5,-213 397.5,-213 603.5,-213 603.5,-213 609.5,-213 615.5,-219 615.5,-225 615.5,-225 615.5,-237 615.5,-237 615.5,-243 609.5,-249 603.5,-249"/>
+<text text-anchor="middle" x="500.5" y="-227.9" font-family="Arial" font-size="12.00" fill="#10203b">Teaching presentation and JPG export</text>
+</g>
+<!-- F&#45;&gt;J -->
+<g id="edge11" class="edge">
+<title>F&#45;&gt;J</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M559.97,-283.94C549.72,-274.99 537.02,-263.9 526,-254.27"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="527.45,-252.06 520.08,-249.1 524,-256.01 527.45,-252.06"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M894.5,-107C894.5,-107 708.5,-107 708.5,-107 702.5,-107 696.5,-101 696.5,-95 696.5,-95 696.5,-83 696.5,-83 696.5,-77 702.5,-71 708.5,-71 708.5,-71 894.5,-71 894.5,-71 900.5,-71 906.5,-77 906.5,-83 906.5,-83 906.5,-95 906.5,-95 906.5,-101 900.5,-107 894.5,-107"/>
+<text text-anchor="middle" x="801.5" y="-85.9" font-family="Arial" font-size="12.00" fill="#10203b">Local XML and JSON upload tools</text>
+</g>
+<!-- H&#45;&gt;G -->
+<g id="edge9" class="edge">
+<title>H&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M745.88,-70.94C713.7,-61.07 673.09,-48.62 639.7,-38.38"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="640.2,-35.79 632.26,-36.1 638.66,-40.81 640.2,-35.79"/>
+</g>
+<!-- K -->
+<g id="node11" class="node">
+<title>K</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M608.5,-178C608.5,-178 382.5,-178 382.5,-178 376.5,-178 370.5,-172 370.5,-166 370.5,-166 370.5,-154 370.5,-154 370.5,-148 376.5,-142 382.5,-142 382.5,-142 608.5,-142 608.5,-142 614.5,-142 620.5,-148 620.5,-154 620.5,-154 620.5,-166 620.5,-166 620.5,-172 614.5,-178 608.5,-178"/>
+<text text-anchor="middle" x="495.5" y="-156.9" font-family="Arial" font-size="12.00" fill="#10203b">Manual YouTube or WhatsApp distribution</text>
+</g>
+<!-- J&#45;&gt;K -->
+<g id="edge12" class="edge">
+<title>J&#45;&gt;K</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M499.26,-212.94C498.67,-204.8 497.96,-194.88 497.31,-185.91"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="499.92,-185.63 496.76,-178.34 494.68,-186.01 499.92,-185.63"/>
+</g>
+<!-- K&#45;&gt;E -->
+<g id="edge13" class="edge">
+<title>K&#45;&gt;E</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M495.5,-141.94C495.5,-133.8 495.5,-123.88 495.5,-114.91"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="498.13,-114.84 495.5,-107.34 492.88,-114.84 498.13,-114.84"/>
+</g>
+</g>
+</svg>
+</div></div></figure>
+
+<p>The project uses browser-based interfaces, JavaScript, CSS, Supabase authentication/database/backend services including Edge Functions, and Python/PowerShell-assisted migration and deployment tooling. Role-based administration, group membership, enrolment rules and examination-answer protection are important design boundaries. The architecture should not be interpreted as a certification of security or privacy compliance.</p>
+<h2 id="13-how-we-built-it-human-led-ai-assisted-engineering">13. How we built it: human-led, AI-assisted engineering</h2>
+<p>The initial private chat was developed with Codex assistance. Usage limits in our working setup interrupted progress, so we adapted the process and used ChatGPT as the primary technical collaborator for subsequent learning-platform development and chat refinements.</p>
+<p>I brought the academy's domain knowledge, identified the business requirements and prioritised practical workflows. ChatGPT helped design architecture, generate frontend and backend code, develop database integration and prepare incremental patches. Rather than ask for one enormous application and accept the first result, we decomposed improvements into smaller tasks.</p>
+<figure class="diagram"><figcaption>WORKFLOW 09 · Human-led engineering loop</figcaption><div class="tools"><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="reset">Reset</button><span>Click a node to highlight its connections</span></div><div class="viewport"><div class="canvas"><svg width="1407pt" height="110pt"
+ viewBox="0.00 0.00 1407.00 110.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 92)">
+<title>G</title>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#dcebff" stroke="#2563eb" stroke-width="2" d="M134,-46C134,-46 12,-46 12,-46 6,-46 0,-40 0,-34 0,-34 0,-22 0,-22 0,-16 6,-10 12,-10 12,-10 134,-10 134,-10 140,-10 146,-16 146,-22 146,-22 146,-34 146,-34 146,-40 140,-46 134,-46"/>
+<text text-anchor="middle" x="73" y="-24.9" font-family="Arial" font-size="12.00" fill="#10203b">Identify business need</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#e0f7fa" stroke="#0891b2" stroke-width="2" d="M350,-46C350,-46 193,-46 193,-46 187,-46 181,-40 181,-34 181,-34 181,-22 181,-22 181,-16 187,-10 193,-10 193,-10 350,-10 350,-10 356,-10 362,-16 362,-22 362,-22 362,-34 362,-34 362,-40 356,-46 350,-46"/>
+<text text-anchor="middle" x="271.5" y="-24.9" font-family="Arial" font-size="12.00" fill="#10203b">Discuss requirements with AI</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M146.05,-28C154.87,-28 163.99,-28 173.09,-28"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="173.23,-30.63 180.73,-28 173.23,-25.38 173.23,-30.63"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M598,-74C598,-74 409,-74 409,-74 403,-74 397,-68 397,-62 397,-62 397,-50 397,-50 397,-44 403,-38 409,-38 409,-38 598,-38 598,-38 604,-38 610,-44 610,-50 610,-50 610,-62 610,-62 610,-68 604,-74 598,-74"/>
+<text text-anchor="middle" x="503.5" y="-52.9" font-family="Arial" font-size="12.00" fill="#10203b">Visual prototype and design review</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M362.08,-38.91C370.95,-39.99 380.03,-41.09 389.1,-42.19"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="388.95,-44.82 396.71,-43.12 389.58,-39.61 388.95,-44.82"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#f2e7ff" stroke="#9333ea" stroke-width="2" d="M807,-74C807,-74 657,-74 657,-74 651,-74 645,-68 645,-62 645,-62 645,-50 645,-50 645,-44 651,-38 657,-38 657,-38 807,-38 807,-38 813,-38 819,-44 819,-50 819,-50 819,-62 819,-62 819,-68 813,-74 807,-74"/>
+<text text-anchor="middle" x="732" y="-52.9" font-family="Arial" font-size="12.00" fill="#10203b">AI&#45;generated targeted patch</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M610.12,-56C619.22,-56 628.39,-56 637.39,-56"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="637.4,-58.63 644.9,-56 637.4,-53.38 637.4,-58.63"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#fff0cc" stroke="#d97706" stroke-width="2" d="M962,-74C962,-74 866,-74 866,-74 860,-74 854,-68 854,-62 854,-62 854,-50 854,-50 854,-44 860,-38 866,-38 866,-38 962,-38 962,-38 968,-38 974,-44 974,-50 974,-50 974,-62 974,-62 974,-68 968,-74 962,-74"/>
+<text text-anchor="middle" x="914" y="-52.9" font-family="Arial" font-size="12.00" fill="#10203b">Apply and deploy</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M819.05,-56C828.13,-56 837.28,-56 846.1,-56"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="846.26,-58.63 853.76,-56 846.26,-53.38 846.26,-58.63"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#ddfbea" stroke="#059669" stroke-width="2" d="M1153,-74C1153,-74 1021,-74 1021,-74 1015,-74 1009,-68 1009,-62 1009,-62 1009,-50 1009,-50 1009,-44 1015,-38 1021,-38 1021,-38 1153,-38 1153,-38 1159,-38 1165,-44 1165,-50 1165,-50 1165,-62 1165,-62 1165,-68 1159,-74 1153,-74"/>
+<text text-anchor="middle" x="1087" y="-52.9" font-family="Arial" font-size="12.00" fill="#10203b">Inspect actual behaviour</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M974.33,-56C982.99,-56 992.06,-56 1001.11,-56"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="1001.21,-58.63 1008.71,-56 1001.21,-53.38 1001.21,-58.63"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#ffe4eb" stroke="#db2777" stroke-width="2" d="M1359,-46C1359,-46 1212,-46 1212,-46 1206,-46 1200,-40 1200,-34 1200,-34 1200,-22 1200,-22 1200,-16 1206,-10 1212,-10 1212,-10 1359,-10 1359,-10 1365,-10 1371,-16 1371,-22 1371,-22 1371,-34 1371,-34 1371,-40 1365,-46 1359,-46"/>
+<text text-anchor="middle" x="1285.5" y="-24.9" font-family="Arial" font-size="12.00" fill="#10203b">Feedback and screenshots</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M1165.1,-45.01C1174,-43.75 1183.15,-42.44 1192.23,-41.15"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="1192.78,-43.72 1199.83,-40.06 1192.04,-38.52 1192.78,-43.72"/>
+</g>
+<!-- G&#45;&gt;B -->
+<g id="edge7" class="edge">
+<title>G&#45;&gt;B</title>
+<path fill="none" stroke="#64748b" stroke-width="1.6" d="M1199.73,-21.58C1090.64,-13.31 915,0 915,0 731,0 731,0 731,0 731,0 504.39,-13.84 369.8,-22.06"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.6" points="369.59,-19.44 362.26,-22.52 369.91,-24.68 369.59,-19.44"/>
+</g>
+</g>
+</svg>
+</div></div></figure>
+
+<p>The process included PowerShell installation commands, Git diff checks, targeted frontend updates and Supabase deployments where required. We iterated on issues such as hidden modal-close text, button placement, bilingual display, dropdown controls, question navigation and recording presentation. Visual prototypes made abstract requirements easier to review before implementation. Live observations and screenshots helped refine designs after deployment.</p>
+<p><strong>My contribution:</strong> business discovery, product ownership, requirements, workflow design decisions, visual feedback, prioritisation, deployment execution and practical testing. <strong>AI contribution:</strong> architecture assistance, code generation, patch preparation, debugging support and design alternatives. This is a collaborative account, not a claim that I personally authored all code or that every generated change was independently verified.</p>
+<h2 id="14-business-value-and-relevance-to-langdock">14. Business value and relevance to Langdock</h2>
+<table>
+<thead>
+<tr>
+  <th>Capability</th>
+  <th>Intended business value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Public chatbot and enquiry acknowledgement</td>
+  <td>Reduce repetitive enquiries and improve responsiveness</td>
+</tr>
+<tr>
+  <td>Assisted onboarding and group management</td>
+  <td>Reduce repeated administrative work</td>
+</tr>
+<tr>
+  <td>Time-limited access and inactivity policies</td>
+  <td>Support operational control and learner follow-up</td>
+</tr>
+<tr>
+  <td>XML conversion and bulk upload</td>
+  <td>Reuse existing assets and reduce repetitive migration steps</td>
+</tr>
+<tr>
+  <td>Multi-course management</td>
+  <td>Extend the same platform to further programmes</td>
+</tr>
+<tr>
+  <td>Language permissions and teacher dual display</td>
+  <td>Serve different learners without duplicating the application</td>
+</tr>
+<tr>
+  <td>MCQ editing and option shuffling</td>
+  <td>Support content quality and concept-based practice</td>
+</tr>
+<tr>
+  <td>Structured AI-assisted content</td>
+  <td>Reduce repetitive drafting while retaining human review</td>
+</tr>
+<tr>
+  <td>JPG export and video studio</td>
+  <td>Simplify teaching-content production and distribution</td>
+</tr>
+<tr>
+  <td>Confirmed chat cleanup</td>
+  <td>Manage accumulated data and storage requirements</td>
+</tr>
+</tbody>
+</table>
+<p>The relevance to Langdock lies in the ability to identify a real workflow, decide where AI is useful, design interfaces and review points around it, and translate a prototype into a practical business tool. I am interested in work at the intersection of AI adoption, customer workflows, product thinking and implementation: understanding what users need, designing useful solutions, and iterating on evidence rather than treating AI as an end in itself.</p>
+<p>No revenue, time-saving, adoption, conversion-rate or exam-pass-rate numbers are claimed without measurement. Potential future measures include onboarding time, upload error rates, reviewed questions per hour, teacher preparation time and learner engagement.</p>
+<h2 id="15-current-scope-and-next-steps">15. Current scope and next steps</h2>
+<table>
+<thead>
+<tr>
+  <th>Status</th>
+  <th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Existing or reported implemented</td>
+  <td>Public website chatbot and enquiry acknowledgement; private group chat with voice notes; student management and assisted welcome messaging; access policies; chat history cleanup; test conversion and single/bulk upload; course/test administration; Driving Theory learning; language controls; option shuffling; MCQ editing; AI prompt/JSON workflow; JPG export; teaching studio and video-link management</td>
+</tr>
+<tr>
+  <td>Content available for future migration</td>
+  <td>Taxi Barcelona, Taxi Madrid, Taxi Valencia, VTC Madrid</td>
+</tr>
+<tr>
+  <td>Ongoing content production</td>
+  <td>Review and enrichment of question explanations and dedicated videos where missing</td>
+</tr>
+<tr>
+  <td>Proposed improvements</td>
+  <td>Secure account activation, stronger documented validation and audit coverage, measurement of operational and learning outcomes, further UI/UX refinements</td>
+</tr>
+</tbody>
+</table>
+<p>The case study is a living document. As new development is completed, we will add the business problem addressed, design decision, implemented workflow, verification evidence and expected or measured value. Future proposals must remain clearly distinguished from delivered features.</p>
+<h3>Ongoing development register</h3>
+<table>
+<thead>
+<tr>
+  <th>Date</th>
+  <th>Business problem / opportunity</th>
+  <th>Improvement</th>
+  <th>Status</th>
+  <th>Evidence or outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>To be added</td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="16-portfolio-evidence-and-limitations">16. Portfolio evidence and limitations</h2>
+<ul>
+<li>Public website: https://aapkaustaad.com/</li>
+<li>Learning platform: https://aapkaustaad.com/learning/</li>
+<li>Repository: https://github.com/Navid-Ishaq/aapkaustaad-website</li>
+<li>Selected technical references: <a href="https://github.com/Navid-Ishaq/aapkaustaad-website/blob/main/learning/video-studio.js">Teaching studio</a>, <a href="https://github.com/Navid-Ishaq/aapkaustaad-website/blob/main/learning/smart-teaching.js">AI teaching tools</a>, <a href="https://github.com/Navid-Ishaq/aapkaustaad-website/blob/main/supabase/functions/learning/index.ts">Learning backend</a>.</li>
+</ul>
+<p>This account is based on the project owner's description and a selective inspection of the repository's README, teaching studio, smart teaching and learning backend source files. It intentionally omits commit and release history. Live authenticated workflows, the complete database contents, chatbot implementation details and comprehensive security/quality assurance were not independently verified for this document. The diagrams are conceptual workflow visuals, not screenshots or live system telemetry. Any future demonstration should use authorised test accounts and redact personal data and credentials.</p>
+<hr />
+<p><strong>Closing perspective:</strong> The project began with student communication and evolved into a reusable educational business platform. The central achievement is the application of human domain knowledge and AI-assisted engineering to a connected set of practical problems — from the first customer enquiry to independent revision and teacher-led content creation.</p>
+<footer>Conceptual diagrams · Original scope and evidence limitations retained.</footer></main><script>document.querySelectorAll('.diagram').forEach(d=>{const svg=d.querySelector('svg'),v=d.querySelector('.viewport'),nodes=[...svg.querySelectorAll('.node')],edges=[...svg.querySelectorAll('.edge')];const w=svg.width.baseVal.value,h=svg.height.baseVal.value;let z=Math.min(1,Math.max(.35,(v.clientWidth-34)/w));function draw(){svg.style.width=w*z+'px';svg.style.height=h*z+'px'}function clear(){[...nodes,...edges].forEach(x=>x.classList.remove('dim','selected'))}draw();d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.action==='in')z=Math.min(3,z*1.25);if(b.dataset.action==='out')z=Math.max(.2,z/1.25);if(b.dataset.action==='reset'){z=Math.min(1,Math.max(.35,(v.clientWidth-34)/w));clear()}draw()});nodes.forEach(n=>{n.setAttribute('tabindex','0');n.setAttribute('role','button');const name=n.querySelector('title').textContent;const select=()=>{if(n.classList.contains('selected')){clear();return}clear();const related=new Set([name]);edges.forEach(e=>{const ends=e.querySelector('title').textContent.split('->');if(ends.includes(name)){ends.forEach(x=>related.add(x));e.classList.add('selected')}else e.classList.add('dim')});nodes.forEach(x=>{if(!related.has(x.querySelector('title').textContent))x.classList.add('dim')});n.classList.add('selected')};n.onclick=select;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}}});});</script></html>
