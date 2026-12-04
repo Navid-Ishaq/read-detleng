@@ -587,4 +587,145 @@ window.addEventListener('resize',updateReadHeaderHeight);
  modal.addEventListener('close',()=>{clear();button.focus();});
 })();
 </script>
+<style>
+#readPrayerTimes {
+  box-sizing: border-box;
+  width: min(480px, calc(100% - 32px));
+  border: 1px solid #a8cbd9;
+  border-radius: 14px;
+  padding: 20px;
+  background: light-dark(#fffefa, #192f3d);
+  color: light-dark(#17394b, #e9f6fa);
+}
+#readPrayerTimes::backdrop { background: #102b3966; }
+#readPrayerTimes .prayer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#readPrayerTimes h2 { margin: 0; font-size: 1.2rem; }
+#readPrayerTimes table { width: 100%; border-collapse: collapse; }
+#readPrayerTimes th, #readPrayerTimes td {
+  padding: 8px;
+  border-bottom: 1px solid #a8cbd9;
+  text-align: start;
+}
+#readPrayerTimes td { text-align: end; font-variant-numeric: tabular-nums; }
+</style>
+<dialog id="readPrayerTimes" aria-labelledby="readPrayerTitle">
+  <div class="prayer-bar">
+    <h2 id="readPrayerTitle">Prayer Times · <bdi lang="ur">اوقاتِ نماز</bdi></h2>
+    <form method="dialog"><button class="file-toggle" autofocus>Close</button></form>
+  </div>
+  <div class="prayer-bar">
+    <label>City
+      <select id="readPrayerCity">
+        <option>Badalona</option>
+        <option>Barcelona</option>
+        <option>Madrid</option>
+        <option>Valencia</option>
+      </select>
+    </label>
+    <button class="file-toggle" type="button" id="readPrayerRefresh">Refresh</button>
+  </div>
+  <p id="readPrayerStatus" role="status"></p>
+  <table id="readPrayerTable" hidden aria-label="Daily prayer times">
+    <tbody>
+      <tr><th scope="row">Fajr</th><td></td></tr>
+      <tr><th scope="row">Sunrise</th><td></td></tr>
+      <tr><th scope="row">Dhuhr</th><td></td></tr>
+      <tr><th scope="row">Asr</th><td></td></tr>
+      <tr><th scope="row">Maghrib</th><td></td></tr>
+      <tr><th scope="row">Isha</th><td></td></tr>
+    </tbody>
+  </table>
+  <p><small><a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener">AlAdhan</a> · Muslim World League · Standard Asr</small></p>
+</dialog>
+<script>
+(() => {
+  const panel = document.getElementById('readPrayerTimes');
+  const city = document.getElementById('readPrayerCity');
+  const status = document.getElementById('readPrayerStatus');
+  const table = document.getElementById('readPrayerTable');
+  const rows = Array.from(table.rows);
+  const localDate = new Intl.DateTimeFormat('es-ES', {
+    timeZone: 'Europe/Madrid', day: '2-digit', month: '2-digit', year: 'numeric'
+  });
+  let activeRequest;
+
+  async function refresh() {
+    activeRequest?.abort();
+    const controller = new AbortController();
+    activeRequest = controller;
+    const selected = city.value;
+    const parts = Object.fromEntries(
+      localDate.formatToParts(new Date()).map(({type, value}) => [type, value])
+    );
+    const date = [parts.day, parts.month, parts.year].join('-');
+    const query = new URLSearchParams({
+      city: selected, country: 'Spain', method: '3', school: '0'
+    });
+    table.hidden = true;
+    status.textContent = 'Loading ' + selected + '…';
+    const timeout = setTimeout(() => controller.abort(), 12000);
+
+    try {
+      const response = await fetch(
+        'https://api.aladhan.com/v1/timingsByCity/' + date + '?' + query,
+        {signal: controller.signal, cache: 'no-store'}
+      );
+      if (!response.ok) throw new Error('Prayer times request failed');
+      const {data} = await response.json();
+      if (activeRequest !== controller) return;
+      if (data?.date?.gregorian?.date !== date) throw new Error('Unexpected date');
+
+      const times = rows.map(row => data.timings?.[row.cells[0].textContent]);
+      if (!times.every(time => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time))) {
+        throw new Error('Incomplete timings');
+      }
+      rows.forEach((row, i) => { row.cells[1].textContent = times[i]; });
+      status.textContent = selected + ' · ' + date + ' · Local time';
+      table.hidden = false;
+    } catch {
+      if (activeRequest === controller) {
+        status.textContent = 'Times unavailable. Press Refresh to try again.';
+      }
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.id = 'readPrayerTimesButton';
+  button.className = 'file-toggle';
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-controls', panel.id);
+  const urdu = document.createElement('bdi');
+  urdu.lang = 'ur';
+  urdu.textContent = 'اوقاتِ نماز';
+  button.append('Prayer Times · ', urdu);
+
+  const library = document.getElementById('fileToggle');
+  const anchor = document.getElementById('readMorningDuaButton')
+    || library.closest('.library-anchor') || library;
+  anchor.after(button);
+
+  button.onclick = () => {
+    if (typeof setFileMenu === 'function') setFileMenu(false);
+    panel.showModal();
+    refresh();
+  };
+  city.onchange = refresh;
+  document.getElementById('readPrayerRefresh').onclick = refresh;
+  panel.addEventListener('close', () => {
+    const previous = activeRequest;
+    activeRequest = undefined;
+    previous?.abort();
+  });
+})();
+</script>
 </body></html>
