@@ -187,6 +187,16 @@ header{justify-content:flex-start}.controls{margin-left:auto}.library-anchor{pos
 .local-word-header h2{margin:0;font-size:1.15rem;overflow-wrap:anywhere}
 #localWordBody p{margin:.7em 0}
 @media print{#openLocalWord{display:none!important}}
+/* DETLENG_VIDEO_MENU_V1 */
+#readVideos{box-sizing:border-box;width:min(820px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(12px,3vw,24px);border:1px solid #a8cbd9;border-radius:14px;background:light-dark(#fffefa,#192f3d);color:light-dark(#17394b,#e9f6fa)}
+#readVideos::backdrop{background:#102b3966}
+.read-videos-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.read-videos-header h2{margin:0}
+.read-video-category{margin-top:14px;padding:12px;border:1px solid #a8cbd9;border-radius:10px}
+.read-video-category h3{margin:0 0 8px}
+.read-video-category .file-toggle{width:100%;margin:3px 0;text-align:start;white-space:normal}
+.read-video-category iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#102b39;margin:4px 0 10px}
+@media print{#readVideos{display:none!important}}
 </style></head>
 <body><header><div class="brand"><div class="brand-logo">☀️</div><div><h1>DeTLeng Read</h1><small>READ • REFLECT • DISCOVER</small></div></div><div class="library-anchor"><button class="file-toggle" id="fileToggle" aria-expanded="false" aria-controls="fileMenu">📚 Library <span id="fileMenuCount">(0)</span> ▾</button></div>
 <div class="controls"><span class="control-label">FONT SIZE</span><button class="size-btn" id="minus" title="Smaller text">−</button><input type="range" id="fontSlider" min="18" max="72" step="1" aria-label="Font size"><button class="size-btn" id="plus" title="Larger text">+</button><span class="font-chip" id="fontValue">31px</span><button class="action" id="reset">Reset</button><button class="action" id="fullscreen">⛶ Full screen</button></div></header>
@@ -303,61 +313,101 @@ window.addEventListener('resize',updateReadHeaderHeight);
  if(reset)reset.addEventListener('click',()=>apply(null));
 })();
 
-</script><dialog id="iqMorningDua" aria-labelledby="iqMorningDuaTitle">
- <div class="iq-dua-header">
-  <h2 id="iqMorningDuaTitle">Morning Dua · <bdi lang="ur">صبح کی دعا</bdi></h2>
-  <form method="dialog"><button type="submit" autofocus>Close</button></form>
+</script><dialog id="readVideos" aria-labelledby="readVideosTitle">
+ <div class="read-videos-header">
+  <h2 id="readVideosTitle">Videos · <bdi lang="ur">ویڈیوز</bdi></h2>
+  <form method="dialog"><button class="file-toggle" type="submit" autofocus>Close</button></form>
  </div>
- <div id="iqMorningDuaPlayer"></div>
- <p><a href="https://www.youtube.com/watch?v=7_dY3sP0nF8" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
- <section lang="en" dir="ltr">
-  <h3>Morning Dua for Protection, Blessings and Provision</h3>
-  <p>A 27-minute recording of morning supplications and <em>tasbih</em>, recited by Omar Hisham Al Arabi.</p>
-  <h3>About the reciter</h3>
-  <p>Omar Hisham Al Arabi is a Qur’an reciter from Egypt who primarily recites in the <em>Hafs ‘an ‘Asim</em> tradition. His recordings include individual surahs and a complete recitation of the Qur’an. He shares recitations and supplications on his official YouTube channel.</p>
-  <p><a href="https://www.youtube.com/@OmarHishamAlArabi/playlists" target="_blank" rel="noopener noreferrer">YouTube Playlists ↗</a> · <a href="https://www.facebook.com/omarhishamalarabi/?locale=ar_AR" target="_blank" rel="noopener noreferrer">Facebook ↗</a></p>
- </section>
- <section lang="ur" dir="rtl">
-  <h3>حفاظت، برکت اور رزق کے لیے صبح کی دعائیں</h3>
-  <p>عمر ہشام العربی کی آواز میں ۲۷ منٹ کی اس ریکارڈنگ میں صبح کی دعائیں اور تسبیحات شامل ہیں۔</p>
-  <h3>قاری کا مختصر تعارف</h3>
-  <p>عمر ہشام العربی مصر سے تعلق رکھنے والے قاریِ قرآن ہیں۔ وہ عموماً <strong>روایتِ حفص عن عاصم</strong> میں تلاوت کرتے ہیں۔ ان کی آواز میں مختلف سورتوں کی تلاوت کے ساتھ پورے قرآنِ مجید کی ریکارڈنگ بھی دستیاب ہے۔ وہ اپنے یوٹیوب چینل پر تلاوت اور دعاؤں کی ریکارڈنگز پیش کرتے ہیں۔</p>
-  <p><a href="https://www.youtube.com/@OmarHishamAlArabi/playlists" target="_blank" rel="noopener noreferrer">یوٹیوب پر مزید تلاوت اور دعائیں ↗</a> · <a href="https://www.facebook.com/omarhishamalarabi/?locale=ar_AR" target="_blank" rel="noopener noreferrer">فیس بک صفحہ ↗</a></p>
- </section>
+ <div id="readVideoCategories"></div>
 </dialog>
 <script>
 (() => {
- const library = document.getElementById('fileToggle');
- const button = document.createElement('button');
- button.type = 'button';
- button.className = 'file-toggle';
- button.id = 'readMorningDuaButton';
- button.setAttribute('aria-haspopup','dialog');
- button.setAttribute('aria-controls','iqMorningDua');
- button.append('☀ Morning Dua · ');
+ const categories = [
+  ['Dua & Asma · دعا و اسماء', [
+   ['7_dY3sP0nF8','Morning Dua · صبح کی دعا'],
+   ['1nFLGjg9RxU','Asma-ul-Husna · اسمائے حسنیٰ']
+  ]],
+  ['Naat & Qaseeda · نعت و قصیدہ', [
+   ['rZa2LIm92Co','Jahan Roza-e-Pak'],
+   ['mMLXeWo19jg','Aye Khasa-e-Khasan-e-Rusul'],
+   ['wZ2TRwB3_Ro','Qaseedah Burdah']
+  ]],
+  ['Iqbal · اقبال', [
+   ['nFYlkBMp_mA','Lab Pe Aati Hai Dua'],
+   ['4b4vLagVDwQ','Iqbal and Rumi: Shaheen',501],
+   ['KOuAlwct79E','Iqbal aur Khudi',852],
+   ['PLNZIONcGgo','Aik Naujawan Ke Naam'],
+   ['sh2Kf2cfRZA','Khudi Ka Sirr-e-Nihan']
+  ]],
+  ['Warren Buffett', [
+   ['vO7ed_rcWZ8','Buffett: Life and Legacy'],
+   ['2-e3Wm68DaA','A Conversation with Buffett'],
+   ['2hdDE7XYr30','Buffett, Munger and Gates'],
+   ['Hi5JtdeW7SY','Buffett’s Simple Life']
+  ]]
+ ];
+ const modal = document.getElementById('readVideos');
+ const list = document.getElementById('readVideoCategories');
+ const toggle = document.createElement('button');
+ toggle.type = 'button';
+ toggle.id = 'readMorningDuaButton';
+ toggle.className = 'file-toggle';
+ toggle.setAttribute('aria-haspopup','dialog');
+ toggle.setAttribute('aria-controls',modal.id);
  const urdu = document.createElement('bdi');
  urdu.lang = 'ur';
- urdu.textContent = 'صبح کی دعا';
- button.append(urdu);
- (library.closest('.library-anchor') || library).after(button);
- const dialog = document.getElementById('iqMorningDua');
- const player = document.getElementById('iqMorningDuaPlayer');
- button.onclick = () => {
-  if (dialog.open) return;
-  if (typeof setFileMenu === 'function') setFileMenu(false);
-  const frame = document.createElement('iframe');
-  frame.title = 'Morning Dua by Omar Hisham Al Arabi';
-  frame.src = 'https://www.youtube-nocookie.com/embed/7_dY3sP0nF8';
-  frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
-  frame.allowFullscreen = true;
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  player.replaceChildren(frame);
-  dialog.showModal();
-  dialog.scrollTop = 0;
+ urdu.textContent = 'ویڈیوز';
+ toggle.append('▶ Videos · ',urdu);
+ const library = document.getElementById('fileToggle');
+ (library.closest('.library-anchor') || library).after(toggle);
+ let playing;
+ function stop(){
+  if (!playing) return;
+  playing.player.remove();
+  playing.button.setAttribute('aria-expanded','false');
+  playing = undefined;
+ }
+ for (const [category, videos] of categories){
+  const block = document.createElement('section');
+  block.className = 'read-video-category';
+  const heading = document.createElement('h3');
+  heading.textContent = category;
+  block.append(heading);
+  for (const [id,title,start=0] of videos){
+   const item = document.createElement('div');
+   const button = document.createElement('button');
+   button.type = 'button';
+   button.className = 'file-toggle';
+   button.textContent = '▶ '+title;
+   button.setAttribute('aria-expanded','false');
+   button.onclick = () => {
+    const wasPlaying = playing?.button === button;
+    stop();
+    if (wasPlaying) return;
+    const player = document.createElement('iframe');
+    player.title = title;
+    player.src = 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1'+(start?'&start='+start:'');
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    button.setAttribute('aria-expanded','true');
+    item.append(player);
+    playing = {button,player};
+   };
+   item.append(button);
+   block.append(item);
+  }
+  list.append(block);
+ }
+ toggle.onclick = () => {
+  if (typeof setFileMenu==='function') setFileMenu(false);
+  modal.showModal();
+  modal.scrollTop = 0;
  };
- dialog.addEventListener('close', () => player.replaceChildren());
+ modal.addEventListener('close',stop);
 })();
 </script>
+
 <input type="file" id="localWordFile" accept=".docx" hidden>
 <dialog id="localWordPreview" aria-labelledby="localWordTitle">
  <div class="local-word-header">
