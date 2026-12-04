@@ -627,10 +627,20 @@ window.addEventListener('resize',updateReadHeaderHeight);
         <option>Barcelona</option>
         <option>Madrid</option>
         <option>Valencia</option>
+        <option value="__custom">Custom city...</option>
       </select>
     </label>
     <button class="file-toggle" type="button" id="readPrayerRefresh">Refresh</button>
   </div>
+  <form id="readPrayerCustomForm" hidden>
+    <div class="prayer-bar">
+      <label>City in Spain
+        <input id="readPrayerCustomCity" type="text" maxlength="100" required
+               placeholder="Santa Coloma de Gramenet">
+      </label>
+      <button class="file-toggle" type="submit">Show times</button>
+    </div>
+  </form>
   <p id="readPrayerStatus" role="status"></p>
   <table id="readPrayerTable" hidden aria-label="Daily prayer times">
     <tbody>
@@ -660,7 +670,15 @@ window.addEventListener('resize',updateReadHeaderHeight);
     activeRequest?.abort();
     const controller = new AbortController();
     activeRequest = controller;
-    const selected = city.value;
+    const isCustom = city.value === '__custom';
+    const selected = isCustom
+      ? document.getElementById('readPrayerCustomCity').value.trim()
+      : city.value;
+    if (!selected) {
+      table.hidden = true;
+      status.textContent = 'Type a city in Spain and select Show times.';
+      return;
+    }
     const parts = Object.fromEntries(
       localDate.formatToParts(new Date()).map(({type, value}) => [type, value])
     );
@@ -691,7 +709,9 @@ window.addEventListener('resize',updateReadHeaderHeight);
       table.hidden = false;
     } catch {
       if (activeRequest === controller) {
-        status.textContent = 'Times unavailable. Press Refresh to try again.';
+        status.textContent = isCustom
+          ? 'Times unavailable. Check the city spelling and try again.'
+          : 'Times unavailable. Press Refresh to try again.';
       }
     } finally {
       clearTimeout(timeout);
@@ -719,7 +739,18 @@ window.addEventListener('resize',updateReadHeaderHeight);
     panel.showModal();
     refresh();
   };
-  city.onchange = refresh;
+  const customForm = document.getElementById('readPrayerCustomForm');
+  const customCity = document.getElementById('readPrayerCustomCity');
+
+  city.onchange = () => {
+    customForm.hidden = city.value !== '__custom';
+    if (!customForm.hidden) customCity.focus();
+    refresh();
+  };
+  customForm.onsubmit = event => {
+    event.preventDefault();
+    refresh();
+  };
   document.getElementById('readPrayerRefresh').onclick = refresh;
   panel.addEventListener('close', () => {
     const previous = activeRequest;
