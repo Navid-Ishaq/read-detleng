@@ -337,7 +337,8 @@ window.addEventListener('resize',updateReadHeaderHeight);
    ['4b4vLagVDwQ','Iqbal and Rumi: Shaheen',501],
    ['KOuAlwct79E','Iqbal aur Khudi',852],
    ['PLNZIONcGgo','Aik Naujawan Ke Naam'],
-   ['sh2Kf2cfRZA','Khudi Ka Sirr-e-Nihan']
+   ['sh2Kf2cfRZA','Khudi Ka Sirr-e-Nihan - YouTube',0,true],
+   ['HuN5_gmqjUQ','Khudi Ka Sirr-e-Nihan (Lyrical)']
   ]],
   ['Warren Buffett', [
    ['vO7ed_rcWZ8','Buffett: Life and Legacy'],
@@ -373,7 +374,7 @@ window.addEventListener('resize',updateReadHeaderHeight);
   const heading = document.createElement('h3');
   heading.textContent = category;
   block.append(heading);
-  for (const [id,title,start=0] of videos){
+  for (const [id,title,start=0,youtubeOnly=false] of videos){
    const item = document.createElement('div');
    const button = document.createElement('button');
    button.type = 'button';
@@ -384,6 +385,10 @@ window.addEventListener('resize',updateReadHeaderHeight);
     const wasPlaying = playing?.button === button;
     stop();
     if (wasPlaying) return;
+    if (youtubeOnly){
+     window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener,noreferrer');
+     return;
+    }
     const player = document.createElement('iframe');
     player.title = title;
     player.src = 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1'+(start?'&start='+start:'');
