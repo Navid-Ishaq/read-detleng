@@ -634,9 +634,13 @@ window.addEventListener('resize',updateReadHeaderHeight);
   </div>
   <form id="readPrayerCustomForm" hidden>
     <div class="prayer-bar">
-      <label>City in Spain
+      <label>City
         <input id="readPrayerCustomCity" type="text" maxlength="100" required
                placeholder="Santa Coloma de Gramenet">
+      </label>
+      <label>Country
+        <input id="readPrayerCustomCountry" type="text" maxlength="100"
+               placeholder="Germany" autocomplete="country-name" required>
       </label>
       <button class="file-toggle" type="submit">Show times</button>
     </div>
@@ -670,51 +674,78 @@ window.addEventListener('resize',updateReadHeaderHeight);
     activeRequest?.abort();
     const controller = new AbortController();
     activeRequest = controller;
-    const isCustom = city.value === '__custom';
-    const selected = isCustom
+    table.hidden = true;
+
+    const custom = city.value === '__custom';
+    const selected = custom
       ? document.getElementById('readPrayerCustomCity').value.trim()
       : city.value;
-    if (!selected) {
-      table.hidden = true;
-      status.textContent = 'Type a city in Spain and select Show times.';
+    const country = custom
+      ? document.getElementById('readPrayerCustomCountry').value.trim()
+      : 'Spain';
+
+    if (!selected || !country) {
+      status.textContent = 'Enter a city and country, then select Show times.';
       return;
     }
-    const parts = Object.fromEntries(
-      localDate.formatToParts(new Date()).map(({type, value}) => [type, value])
-    );
-    const date = [parts.day, parts.month, parts.year].join('-');
-    const query = new URLSearchParams({
-      city: selected, country: 'Spain', method: '3', school: '0'
-    });
-    table.hidden = true;
-    status.textContent = 'Loading ' + selected + '…';
-    const timeout = setTimeout(() => controller.abort(), 12000);
 
-    try {
+    const place = selected + ', ' + country;
+    status.textContent = 'Loading ' + place + '…';
+    const query = new URLSearchParams({
+      city: selected, country, method: '3', school: '0'
+    });
+    const timer = setTimeout(() => controller.abort(), 15000);
+
+    function dateIn(timeZone, now) {
+      const formatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone, day: '2-digit', month: '2-digit', year: 'numeric'
+      });
+      const parts = Object.fromEntries(
+        formatter.formatToParts(now).map(({type, value}) => [type, value])
+      );
+      return [parts.day, parts.month, parts.year].join('-');
+    }
+
+    async function fetchDay(date) {
       const response = await fetch(
         'https://api.aladhan.com/v1/timingsByCity/' + date + '?' + query,
         {signal: controller.signal, cache: 'no-store'}
       );
       if (!response.ok) throw new Error('Prayer times request failed');
       const {data} = await response.json();
-      if (activeRequest !== controller) return;
-      if (data?.date?.gregorian?.date !== date) throw new Error('Unexpected date');
+      if (data?.date?.gregorian?.date !== date || !data.meta?.timezone) {
+        throw new Error('Unexpected date or missing time zone');
+      }
+      return data;
+    }
+
+    try {
+      const now = new Date();
+      const firstDate = dateIn('Europe/Madrid', now);
+      let data = await fetchDay(firstDate);
+      const zone = data.meta.timezone;
+      const date = dateIn(zone, now);
+
+      if (date !== firstDate) data = await fetchDay(date);
+      if (activeRequest !== controller || controller.signal.aborted) return;
+      if (data.meta.timezone !== zone) throw new Error('Location time zone changed');
 
       const times = rows.map(row => data.timings?.[row.cells[0].textContent]);
-      if (!times.every(time => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time))) {
+      if (!times.every(time => typeof time === 'string' &&
+          /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time))) {
         throw new Error('Incomplete timings');
       }
+
       rows.forEach((row, i) => { row.cells[1].textContent = times[i]; });
-      status.textContent = selected + ' · ' + date + ' · Local time';
+      status.textContent = place + ' · ' + date + ' · ' + zone;
       table.hidden = false;
     } catch {
       if (activeRequest === controller) {
-        status.textContent = isCustom
-          ? 'Times unavailable. Check the city spelling and try again.'
-          : 'Times unavailable. Press Refresh to try again.';
+        status.textContent = 'Times unavailable for ' + place +
+          '. Check the spelling and try again.';
       }
     } finally {
-      clearTimeout(timeout);
+      clearTimeout(timer);
     }
   }
 
