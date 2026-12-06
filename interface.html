@@ -371,7 +371,7 @@ window.addEventListener('resize',updateReadHeaderHeight);
  const urdu = document.createElement('bdi');
  urdu.lang = 'ur';
  urdu.textContent = 'ویڈیوز';
- toggle.append('▶ Videos · ',urdu);
+ toggle.textContent = '▶ Videos';
  const library = document.getElementById('fileToggle');
  (library.closest('.library-anchor') || library).after(toggle);
  let playing;
@@ -441,7 +441,7 @@ window.addEventListener('resize',updateReadHeaderHeight);
  button.type='button';
  button.className='file-toggle';
  button.id='openLocalWord';
- button.textContent='Open Word File';
+ button.textContent='Word Files';
  button.setAttribute('aria-haspopup','dialog');
  button.setAttribute('aria-controls','localWordPreview');
  const anchor=document.getElementById('readMorningDuaButton') || library.closest('.library-anchor') || library;
@@ -758,7 +758,7 @@ window.addEventListener('resize',updateReadHeaderHeight);
   const urdu = document.createElement('bdi');
   urdu.lang = 'ur';
   urdu.textContent = 'اوقاتِ نماز';
-  button.append('Prayer Times · ', urdu);
+  button.textContent = 'Prayer Times';
 
   const library = document.getElementById('fileToggle');
   const anchor = document.getElementById('readMorningDuaButton')
