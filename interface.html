@@ -790,4 +790,98 @@ window.addEventListener('resize',updateReadHeaderHeight);
   });
 })();
 </script>
+<!-- DETLENG_RECITE_V1 -->
+<style>
+#reciteDialog { box-sizing:border-box; width:min(820px,calc(100% - 16px)); max-height:calc(100dvh - 16px); padding:12px; border:1px solid #a8cbd9; border-radius:14px; background:light-dark(#fffefa,#192f3d); color:light-dark(#17394b,#e9f6fa) }
+#reciteDialog::backdrop { background:#102b3966 }
+#reciteDialog .recite-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px }
+#reciteDialog h2 { margin:0; font-size:1.2rem }
+#reciteChoice { max-width:100%; font:inherit }
+#recitePage { width:100%; height:auto; display:block; touch-action:pan-y pinch-zoom }
+#recitePage[hidden] { display:none }
+</style>
+<dialog id="reciteDialog" aria-labelledby="reciteHeading">
+ <div class="recite-bar">
+  <h2 id="reciteHeading">Recite · <bdi lang="ur">تلاوت</bdi></h2>
+  <form method="dialog"><button class="file-toggle" autofocus>Close</button></form>
+ </div>
+ <div class="recite-bar">
+  <label>Reading <select id="reciteChoice"></select></label>
+  <a id="recitePdf" target="_blank" rel="noopener" hidden>Open PDF</a>
+ </div>
+ <div class="recite-bar" id="reciteControls">
+  <button class="file-toggle" type="button" id="recitePrev" disabled>Previous</button>
+  <span id="reciteStatus" role="status"></span>
+  <button class="file-toggle" type="button" id="reciteNext" disabled>Next</button>
+ </div>
+ <img id="recitePage" draggable="false" alt="" hidden>
+</dialog>
+<script>
+(() => {
+ const panel = document.getElementById('reciteDialog');
+ const choice = document.getElementById('reciteChoice');
+ const image = document.getElementById('recitePage');
+ const pdf = document.getElementById('recitePdf');
+ const status = document.getElementById('reciteStatus');
+ const prev = document.getElementById('recitePrev');
+ const next = document.getElementById('reciteNext');
+ let books, page = 0, touch;
+ const root = new URL('Recite/',document.baseURI);
+ function show(index) {
+   const book = books?.[Number(choice.value)];
+   if (!book || index < 0 || index >= book.pages.length) return;
+   page = index;
+   pdf.href = new URL(book.pdf,root);
+   pdf.hidden = false;
+   image.alt = book.title + ', page ' + (page + 1);
+   image.src = new URL(book.pages[page],root);
+   image.hidden = false;
+   status.textContent = 'Page ' + (page + 1) + ' of ' + book.pages.length;
+   prev.disabled = page === 0;
+   next.disabled = page === book.pages.length - 1;
+   panel.scrollTop = 0;
+ }
+ image.onerror = () => { status.textContent = 'Page unavailable. Use Open PDF to continue.'; };
+ choice.onchange = () => show(0);
+ prev.onclick = () => show(page - 1);
+ next.onclick = () => show(page + 1);
+ image.addEventListener('touchstart', event => { touch = event.touches.length === 1 ? event.touches[0] : null; }, {passive:true});
+ image.addEventListener('touchcancel', () => { touch = null; });
+ image.addEventListener('touchend', event => {
+   if (!touch || event.touches.length) { touch = null; return; }
+   const end = event.changedTouches[0];
+   const dx = end.clientX - touch.clientX;
+   const dy = end.clientY - touch.clientY;
+   touch = null;
+   if (Math.abs(dx) >= 55 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(page + (dx < 0 ? 1 : -1));
+ }, {passive:true});
+ const button = document.createElement('button');
+ button.type = 'button';
+ button.className = 'file-toggle';
+ button.setAttribute('aria-haspopup','dialog');
+ button.setAttribute('aria-controls',panel.id);
+ const urdu = document.createElement('bdi');
+ urdu.lang = 'ur';
+ urdu.textContent = 'تلاوت';
+ button.append('Recite · ',urdu);
+ const library = document.getElementById('fileToggle');
+ (document.getElementById('readPrayerTimesButton') || document.getElementById('readMorningDuaButton') || library.closest('.library-anchor') || library).after(button);
+ button.onclick = async () => {
+   if (typeof setFileMenu === 'function') setFileMenu(false);
+   panel.showModal();
+   if (books) return;
+   status.textContent = 'Loading readings…';
+   try {
+     const response = await fetch(new URL('catalog.json',root));
+     if (!response.ok) throw new Error('Catalogue unavailable');
+     books = await response.json();
+     choice.replaceChildren(...books.map((book,i) => new Option(book.title,i)));
+     show(0);
+   } catch {
+     books = undefined;
+     status.textContent = 'Readings unavailable. Close and reopen Recite to try again.';
+   }
+ };
+})();
+</script>
 </body></html>

@@ -29,6 +29,8 @@ def build():
  payload['revision']=hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()+b''.join(p.read_bytes() for p in sorted((out/'documents').glob('*.json')))).hexdigest()[:16]
  (out/'library.json').write_text(json.dumps(payload,ensure_ascii=False),encoding='utf-8')
  shutil.copyfile(ROOT/'interface.html',out/'index.html')
+ if (ROOT/'Recite').is_dir():
+  shutil.copytree(ROOT/'Recite',out/'Recite')
  for name in ['favicon.svg','CNAME','.nojekyll']:
   shutil.copyfile(ROOT/name,out/name)
  print(f'Built {count} documents; all topic folders included.',flush=True)
