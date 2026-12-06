@@ -815,6 +815,13 @@ window.addEventListener('resize',updateReadHeaderHeight);
   <button class="file-toggle" type="button" id="reciteNext" disabled>Next</button>
  </div>
  <img id="recitePage" draggable="false" alt="" hidden>
+<nav id="reciteBottomNav" aria-label="Page navigation" hidden
+     style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+  <button type="button" class="file-toggle" id="reciteBottomPrev"
+          style="min-height:48px;font-weight:700" disabled>&larr; Previous</button>
+  <button type="button" class="file-toggle" id="reciteBottomNext"
+          style="min-height:48px;font-weight:700" disabled>Next &rarr;</button>
+</nav>
 </dialog>
 <script>
 (() => {
@@ -825,6 +832,10 @@ window.addEventListener('resize',updateReadHeaderHeight);
  const status = document.getElementById('reciteStatus');
  const prev = document.getElementById('recitePrev');
  const next = document.getElementById('reciteNext');
+ const bottomNav = document.getElementById('reciteBottomNav');
+ bottomNav.style.display = 'none';
+ const bottomPrev = document.getElementById('reciteBottomPrev');
+ const bottomNext = document.getElementById('reciteBottomNext');
  let books, page = 0, touch;
  const root = new URL('Recite/',document.baseURI);
  function show(index) {
@@ -839,12 +850,18 @@ window.addEventListener('resize',updateReadHeaderHeight);
    status.textContent = 'Page ' + (page + 1) + ' of ' + book.pages.length;
    prev.disabled = page === 0;
    next.disabled = page === book.pages.length - 1;
+   bottomPrev.disabled = prev.disabled;
+   bottomNext.disabled = next.disabled;
+   bottomNav.hidden = false;
+   bottomNav.style.display = 'grid';
    panel.scrollTop = 0;
  }
  image.onerror = () => { status.textContent = 'Page unavailable. Use Open PDF to continue.'; };
  choice.onchange = () => show(0);
  prev.onclick = () => show(page - 1);
  next.onclick = () => show(page + 1);
+ bottomPrev.onclick = () => { show(page - 1); prev.focus({preventScroll:true}); };
+ bottomNext.onclick = () => { show(page + 1); next.focus({preventScroll:true}); };
  image.addEventListener('touchstart', event => { touch = event.touches.length === 1 ? event.touches[0] : null; }, {passive:true});
  image.addEventListener('touchcancel', () => { touch = null; });
  image.addEventListener('touchend', event => {
