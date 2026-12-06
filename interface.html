@@ -790,20 +790,24 @@ window.addEventListener('resize',updateReadHeaderHeight);
   });
 })();
 </script>
-<!-- DETLENG_RECITE_V1 -->
+<!-- DETLENG_RECITE_MAIN_V2 -->
 <style>
-#reciteDialog { box-sizing:border-box; width:min(820px,calc(100% - 16px)); max-height:calc(100dvh - 16px); padding:12px; border:1px solid #a8cbd9; border-radius:14px; background:light-dark(#fffefa,#192f3d); color:light-dark(#17394b,#e9f6fa) }
-#reciteDialog::backdrop { background:#102b3966 }
+main.recite-active > :not(#reciteDialog) { display:none !important }
+#reciteDialog[hidden] { display:none }
+#reciteDialog { box-sizing:border-box; width:min(820px,100%); margin:auto; padding:12px; border:1px solid #a8cbd9; border-radius:14px; background:light-dark(#fffefa,#192f3d); color:light-dark(#17394b,#e9f6fa) }
+#reciteDialog .recite-bottom { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px }
+#reciteDialog .recite-bottom[hidden] { display:none }
+#reciteDialog .recite-bottom button { min-height:48px; font-weight:700 }
 #reciteDialog .recite-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px }
 #reciteDialog h2 { margin:0; font-size:1.2rem }
 #reciteChoice { max-width:100%; font:inherit }
 #recitePage { width:100%; height:auto; display:block; touch-action:pan-y pinch-zoom }
 #recitePage[hidden] { display:none }
 </style>
-<dialog id="reciteDialog" aria-labelledby="reciteHeading">
+<section id="reciteDialog" hidden aria-labelledby="reciteHeading">
  <div class="recite-bar">
   <h2 id="reciteHeading">Recite · <bdi lang="ur">تلاوت</bdi></h2>
-  <form method="dialog"><button class="file-toggle" autofocus>Close</button></form>
+  <button class="file-toggle" type="button" id="reciteBack">Back to reading</button>
  </div>
  <div class="recite-bar">
   <label>Reading <select id="reciteChoice"></select></label>
@@ -815,14 +819,11 @@ window.addEventListener('resize',updateReadHeaderHeight);
   <button class="file-toggle" type="button" id="reciteNext" disabled>Next</button>
  </div>
  <img id="recitePage" draggable="false" alt="" hidden>
-<nav id="reciteBottomNav" aria-label="Page navigation" hidden
-     style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
-  <button type="button" class="file-toggle" id="reciteBottomPrev"
-          style="min-height:48px;font-weight:700" disabled>&larr; Previous</button>
-  <button type="button" class="file-toggle" id="reciteBottomNext"
-          style="min-height:48px;font-weight:700" disabled>Next &rarr;</button>
-</nav>
-</dialog>
+ <nav class="recite-bottom" id="reciteBottomNav" aria-label="Page navigation" hidden>
+  <button class="file-toggle" type="button" id="reciteBottomPrev" disabled>&larr; Previous</button>
+  <button class="file-toggle" type="button" id="reciteBottomNext" disabled>Next &rarr;</button>
+ </nav>
+</section>
 <script>
 (() => {
  const panel = document.getElementById('reciteDialog');
@@ -832,11 +833,12 @@ window.addEventListener('resize',updateReadHeaderHeight);
  const status = document.getElementById('reciteStatus');
  const prev = document.getElementById('recitePrev');
  const next = document.getElementById('reciteNext');
- const bottomNav = document.getElementById('reciteBottomNav');
- bottomNav.style.display = 'none';
+ const main = document.querySelector('main');
+ const bottom = document.getElementById('reciteBottomNav');
  const bottomPrev = document.getElementById('reciteBottomPrev');
  const bottomNext = document.getElementById('reciteBottomNext');
- let books, page = 0, touch;
+ main.append(panel);
+ let books, loading, page = 0, touch, previousScroll = 0;
  const root = new URL('Recite/',document.baseURI);
  function show(index) {
    const book = books?.[Number(choice.value)];
@@ -850,18 +852,17 @@ window.addEventListener('resize',updateReadHeaderHeight);
    status.textContent = 'Page ' + (page + 1) + ' of ' + book.pages.length;
    prev.disabled = page === 0;
    next.disabled = page === book.pages.length - 1;
+   bottom.hidden = false;
    bottomPrev.disabled = prev.disabled;
    bottomNext.disabled = next.disabled;
-   bottomNav.hidden = false;
-   bottomNav.style.display = 'grid';
-   panel.scrollTop = 0;
+   if (!panel.hidden) panel.scrollIntoView({block:'start'});
  }
  image.onerror = () => { status.textContent = 'Page unavailable. Use Open PDF to continue.'; };
  choice.onchange = () => show(0);
  prev.onclick = () => show(page - 1);
  next.onclick = () => show(page + 1);
- bottomPrev.onclick = () => { show(page - 1); prev.focus({preventScroll:true}); };
- bottomNext.onclick = () => { show(page + 1); next.focus({preventScroll:true}); };
+ bottomPrev.onclick = () => { show(page - 1); (prev.disabled ? next : prev).focus({preventScroll:true}); };
+ bottomNext.onclick = () => { show(page + 1); (next.disabled ? prev : next).focus({preventScroll:true}); };
  image.addEventListener('touchstart', event => { touch = event.touches.length === 1 ? event.touches[0] : null; }, {passive:true});
  image.addEventListener('touchcancel', () => { touch = null; });
  image.addEventListener('touchend', event => {
@@ -875,7 +876,7 @@ window.addEventListener('resize',updateReadHeaderHeight);
  const button = document.createElement('button');
  button.type = 'button';
  button.className = 'file-toggle';
- button.setAttribute('aria-haspopup','dialog');
+ button.setAttribute('aria-expanded','false');
  button.setAttribute('aria-controls',panel.id);
  const urdu = document.createElement('bdi');
  urdu.lang = 'ur';
@@ -883,10 +884,28 @@ window.addEventListener('resize',updateReadHeaderHeight);
  button.append('Recite · ',urdu);
  const library = document.getElementById('fileToggle');
  (document.getElementById('readPrayerTimesButton') || document.getElementById('readMorningDuaButton') || library.closest('.library-anchor') || library).after(button);
+ function closeRecite() {
+   if (panel.hidden) return;
+   panel.hidden = true;
+   main.classList.remove('recite-active');
+   button.setAttribute('aria-expanded','false');
+   window.scrollTo(0,previousScroll);
+ }
+ document.getElementById('reciteBack').onclick = () => {
+   closeRecite();
+   button.focus({preventScroll:true});
+ };
+ library.addEventListener('click',closeRecite);
  button.onclick = async () => {
    if (typeof setFileMenu === 'function') setFileMenu(false);
-   panel.showModal();
-   if (books) return;
+   if (!panel.hidden) return;
+   previousScroll = window.scrollY;
+   panel.hidden = false;
+   main.classList.add('recite-active');
+   button.setAttribute('aria-expanded','true');
+   panel.scrollIntoView({block:'start'});
+   if (books || loading) return;
+   loading = true;
    status.textContent = 'Loading readings…';
    try {
      const response = await fetch(new URL('catalog.json',root));
@@ -897,7 +916,7 @@ window.addEventListener('resize',updateReadHeaderHeight);
    } catch {
      books = undefined;
      status.textContent = 'Readings unavailable. Close and reopen Recite to try again.';
-   }
+   } finally { loading = false; }
  };
 })();
 </script>
