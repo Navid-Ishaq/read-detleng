@@ -920,4 +920,75 @@ main.recite-active > :not(#reciteDialog) { display:none !important }
  };
 })();
 </script>
+<!-- DETLENG_MOBILE_HEADER_V1 -->
+<style>
+#detlengMobileMenu { display: none; }
+@media (max-width: 900px) {
+  header.detleng-mobile-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  header.detleng-mobile-header > .brand {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  #detlengMobileMenu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 24px;
+  }
+  header.detleng-mobile-header:not(.detleng-menu-open)
+    > :not(.brand):not(#detlengMobileMenu) {
+    display: none !important;
+  }
+  header.detleng-menu-open > .controls {
+    flex-basis: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+}
+</style>
+<script>
+(() => {
+  const library = document.getElementById('fileToggle');
+  const header = library?.closest('header');
+  const brand = header?.querySelector(':scope > .brand');
+  if (!brand) return;
+
+  const narrow = matchMedia('(max-width: 900px)');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.id = 'detlengMobileMenu';
+  toggle.className = 'file-toggle';
+  toggle.textContent = '\u2630';
+  brand.after(toggle);
+  header.classList.add('detleng-mobile-header');
+
+  function setOpen(open) {
+    header.classList.toggle('detleng-menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (!open && narrow.matches && typeof setFileMenu === 'function') {
+      setFileMenu(false);
+    }
+  }
+
+  setOpen(false);
+  toggle.onclick = () => setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  narrow.addEventListener('change', () => setOpen(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && narrow.matches &&
+        header.classList.contains('detleng-menu-open') &&
+        !document.querySelector('dialog[open]')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+})();
+</script>
 </body></html>
