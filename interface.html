@@ -635,6 +635,47 @@ header.detleng-mobile-header:not(.detleng-menu-open) > section#prayerBanners{dis
  #prayerPause{display:none}
 }
 </style>
+<!-- DETLENG_PRAYER_TRAIN_V1 -->
+<style>
+#prayerBanners .prayer-strip{min-height:44px;background:#edf5fa}
+#prayerBanners .prayer-next{background:#e8f5ed}
+#prayerBanners .prayer-track{container-type:inline-size}
+#prayerBanners .prayer-move{padding:0;animation:none}
+#prayerBanners .prayer-move.prayer-train{
+  display:inline-flex;width:max-content;vertical-align:middle;
+  direction:ltr;animation:detleng-prayer-train 32s linear infinite
+}
+#prayerBanners .prayer-next .prayer-train{animation-duration:20s}
+#prayerBanners .prayer-wagons{
+  display:flex;flex:none;min-width:100cqw;gap:4px;padding-right:4px;
+  box-sizing:border-box
+}
+#prayerBanners .prayer-wagon{
+  flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;min-height:34px;padding:0 12px;border-radius:6px;color:#153547;
+  background:#d8edff
+}
+#prayerBanners .prayer-wagon:nth-child(6n+2){background:#e7dcff}
+#prayerBanners .prayer-wagon:nth-child(6n+3){background:#fff0aa}
+#prayerBanners .prayer-wagon:nth-child(6n+4){background:#c9efda}
+#prayerBanners .prayer-wagon:nth-child(6n+5){background:#ffd9be}
+#prayerBanners .prayer-wagon:nth-child(6n+6){background:#ffdceb}
+#prayerBanners .prayer-next .prayer-wagon{background:#ffe27c}
+#prayerBanners .prayer-next .prayer-wagon:nth-child(2){background:#c9efda}
+#prayerBanners .prayer-wagon strong,#prayerCountdown{
+  font-variant-numeric:tabular-nums
+}
+#prayerCountdown:not(:empty){
+  padding:4px 8px;border-radius:6px;background:#143953;color:#fff
+}
+@keyframes detleng-prayer-train{to{transform:translateX(-50%)}}
+#prayerBanners.paused .prayer-move.prayer-train{animation:none}
+#prayerBanners.paused .prayer-wagons[aria-hidden="true"]{display:none}
+@media(prefers-reduced-motion:reduce){
+  #prayerBanners .prayer-move.prayer-train{animation:none}
+  #prayerBanners .prayer-wagons[aria-hidden="true"]{display:none}
+}
+</style>
 <section id="prayerBanners" aria-label="Daily prayer times">
  <div class="prayer-strip">
   <span aria-hidden="true">Today</span>
@@ -740,6 +781,25 @@ header.detleng-mobile-header:not(.detleng-menu-open) > section#prayerBanners{dis
   };
   document.getElementById('prayerToastClose').onclick = () => { toast.hidden = true; };
 
+  function renderPrayerTrain(target, cards) {
+    const group = document.createElement('span');
+    group.className = 'prayer-wagons';
+    for (const [label, value] of cards) {
+      const card = document.createElement('span');
+      card.className = 'prayer-wagon';
+      card.append(label);
+      if (value) {
+        const time = document.createElement('strong');
+        time.textContent = value;
+        card.append(time);
+      }
+      group.append(card);
+    }
+    const copy = group.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    target.replaceChildren(group, copy);
+    target.classList.add('prayer-train');
+  }
   function nextDate(date) {
     const [day,month,year] = date.split('-').map(Number);
     return new Date(Date.UTC(year,month-1,day+1)).toISOString().slice(0,10).split('-').reverse().join('-');
@@ -777,7 +837,13 @@ header.detleng-mobile-header:not(.detleng-menu-open) > section#prayerBanners{dis
     const remaining = [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60]
       .map(value => String(value).padStart(2,'0')).join(':');
     const label = 'Next: '+next.name+' '+next.time+(next.tomorrow ? ' · Tomorrow' : '');
-    if (upcoming.textContent !== label) upcoming.textContent = label;
+    if (upcoming.dataset.trainLabel !== label || !upcoming.firstElementChild) {
+      upcoming.dataset.trainLabel = label;
+      renderPrayerTrain(upcoming, [
+        ['Next: '+next.name,next.time],
+        [schedule.place,next.tomorrow ? 'Tomorrow' : 'Today']
+      ]);
+    }
     countdown.textContent = remaining;
     if (remind && now >= remindAt) {
       toastText.textContent = schedule.place+' · '+label+' · '+remaining+' remaining';
@@ -849,7 +915,7 @@ header.detleng-mobile-header:not(.detleng-menu-open) > section#prayerBanners{dis
       schedule = {date,zone,place,events};
       rows.forEach((row,i) => { row.cells[1].textContent = times[i].time; });
       status.textContent = place+' · '+date+' · '+zone;
-      todayBanner.textContent = place+' · '+times.map(event => event.name+' '+event.time).join('   ·   ');
+      renderPrayerTrain(todayBanner, [[place], ...times.map(event => [event.name,event.time])]);
       table.hidden = false;
       tick();
       try {
