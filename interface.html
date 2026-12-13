@@ -615,6 +615,42 @@ window.addEventListener('resize',updateReadHeaderHeight);
 }
 #readPrayerTimes td { text-align: end; font-variant-numeric: tabular-nums; }
 </style>
+<!-- DETLENG_PRAYER_BANNERS_V1 -->
+<style>
+#prayerBanners{box-sizing:border-box;flex:0 0 100%;min-width:0;display:grid!important;gap:4px;color:#143953;font:600 14px/1.35 system-ui}
+header.detleng-mobile-header:not(.detleng-menu-open) > section#prayerBanners{display:grid!important}
+#prayerBanners .prayer-strip{display:flex;align-items:center;gap:10px;padding:5px 9px;border-radius:8px;background:#e6f4fc}
+#prayerBanners .prayer-next{background:#dff4e8}
+#prayerBanners .prayer-track{position:relative;overflow:hidden;flex:1;min-width:0;white-space:nowrap}
+#prayerBanners .prayer-move{display:inline-block;padding-inline-start:100%;animation:prayer-roll 26s linear infinite}
+#prayerBanners.paused .prayer-track{overflow:auto}
+#prayerBanners.paused .prayer-move{animation:none;padding:0}
+#prayerBanners button,#prayerToast button{min-height:32px;padding:3px 8px;cursor:pointer}
+#prayerCountdown{white-space:nowrap;font-variant-numeric:tabular-nums}
+#prayerToast{position:fixed;z-index:200;bottom:16px;right:16px;max-width:calc(100% - 32px);box-sizing:border-box;padding:12px;border:1px solid #a8cbd9;border-radius:10px;background:#f4fffa;color:#143953;box-shadow:0 4px 20px #0003}
+@keyframes prayer-roll{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){
+ #prayerBanners .prayer-track{overflow:auto}
+ #prayerBanners .prayer-move{animation:none;padding:0}
+ #prayerPause{display:none}
+}
+</style>
+<section id="prayerBanners" aria-label="Daily prayer times">
+ <div class="prayer-strip">
+  <span aria-hidden="true">Today</span>
+  <div class="prayer-track" tabindex="0"><span class="prayer-move" id="prayerToday">Loading prayer times…</span></div>
+  <button type="button" id="prayerPause" aria-pressed="false">Pause</button>
+ </div>
+ <div class="prayer-strip prayer-next">
+  <div class="prayer-track" tabindex="0"><span class="prayer-move" id="prayerUpcoming">Next prayer</span></div>
+  <strong id="prayerCountdown" aria-label="Time remaining"></strong>
+  <button type="button" id="prayerReminder" aria-pressed="false">Reminder OFF</button>
+ </div>
+</section>
+<aside id="prayerToast" hidden>
+ <span id="prayerToastText" role="status"></span>
+ <button type="button" id="prayerToastClose" aria-label="Dismiss reminder">Close</button>
+</aside>
 <dialog id="readPrayerTimes" aria-labelledby="readPrayerTitle">
   <div class="prayer-bar">
     <h2 id="readPrayerTitle">Prayer Times · <bdi lang="ur">اوقاتِ نماز</bdi></h2>
@@ -670,82 +706,174 @@ window.addEventListener('resize',updateReadHeaderHeight);
   });
   let activeRequest;
 
+  const banners = document.getElementById('prayerBanners');
+  document.querySelector('header').append(banners);
+  const todayBanner = document.getElementById('prayerToday');
+  const upcoming = document.getElementById('prayerUpcoming');
+  const countdown = document.getElementById('prayerCountdown');
+  const reminder = document.getElementById('prayerReminder');
+  const pause = document.getElementById('prayerPause');
+  const toast = document.getElementById('prayerToast');
+  const toastText = document.getElementById('prayerToastText');
+  const prayerNames = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  const fiveMinutes = 300000;
+  let schedule, refreshing = false, retryAt = 0, remindAt = Infinity, toastUntil = 0;
+  let remind = false;
+  try { remind = localStorage.getItem('detleng-prayer-reminder') === 'on'; } catch {}
+
+  function updateReminder() {
+    reminder.textContent = remind ? 'Reminder ON' : 'Reminder OFF';
+    reminder.setAttribute('aria-pressed',String(remind));
+    remindAt = remind ? Date.now() + fiveMinutes : Infinity;
+    toast.hidden = true;
+  }
+  updateReminder();
+  reminder.onclick = () => {
+    remind = !remind;
+    try { localStorage.setItem('detleng-prayer-reminder',remind ? 'on' : 'off'); } catch {}
+    updateReminder();
+  };
+  pause.onclick = () => {
+    const paused = banners.classList.toggle('paused');
+    pause.textContent = paused ? 'Play' : 'Pause';
+    pause.setAttribute('aria-pressed',String(paused));
+  };
+  document.getElementById('prayerToastClose').onclick = () => { toast.hidden = true; };
+
+  function nextDate(date) {
+    const [day,month,year] = date.split('-').map(Number);
+    return new Date(Date.UTC(year,month-1,day+1)).toISOString().slice(0,10).split('-').reverse().join('-');
+  }
+  function timeFor(value, zone) {
+    return new Intl.DateTimeFormat('en-GB',{
+      timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+    }).format(Date.parse(value));
+  }
+  function clearSchedule(message) {
+    schedule = undefined;
+    todayBanner.textContent = message;
+    upcoming.textContent = 'Next prayer';
+    countdown.textContent = '';
+    toast.hidden = true;
+  }
+  function tick() {
+    if (document.hidden) return;
+    const now = Date.now();
+    if (!toast.hidden && now >= toastUntil) toast.hidden = true;
+    if (schedule && schedule.date !== dateIn(schedule.zone,new Date(now))) {
+      clearSchedule('Loading today’s prayer times…');
+      retryAt = 0;
+    }
+    const next = schedule?.events.find(event => event.at > now);
+    if (!refreshing && now >= retryAt && (!schedule || !next)) {
+      refresh();
+    }
+    if (!next) {
+      upcoming.textContent = 'Next prayer pending';
+      countdown.textContent = '';
+      return;
+    }
+    const seconds = Math.ceil((next.at - now)/1000);
+    const remaining = [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60]
+      .map(value => String(value).padStart(2,'0')).join(':');
+    const label = 'Next: '+next.name+' '+next.time+(next.tomorrow ? ' · Tomorrow' : '');
+    if (upcoming.textContent !== label) upcoming.textContent = label;
+    countdown.textContent = remaining;
+    if (remind && now >= remindAt) {
+      toastText.textContent = schedule.place+' · '+label+' · '+remaining+' remaining';
+      toast.hidden = false;
+      toastUntil = now+10000;
+      remindAt = now+fiveMinutes;
+    }
+  }
+  function dateIn(timeZone, now) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{
+      timeZone,day:'2-digit',month:'2-digit',year:'numeric'
+    }).formatToParts(now).map(({type,value}) => [type,value]));
+    return [parts.day,parts.month,parts.year].join('-');
+  }
+
   async function refresh() {
     activeRequest?.abort();
     const controller = new AbortController();
     activeRequest = controller;
     table.hidden = true;
-
     const custom = city.value === '__custom';
-    const selected = custom
-      ? document.getElementById('readPrayerCustomCity').value.trim()
-      : city.value;
-    const country = custom
-      ? document.getElementById('readPrayerCustomCountry').value.trim()
-      : 'Spain';
-
+    const selected = custom ? document.getElementById('readPrayerCustomCity').value.trim() : city.value;
+    const country = custom ? document.getElementById('readPrayerCustomCountry').value.trim() : 'Spain';
     if (!selected || !country) {
+      refreshing = false;
+      retryAt = Infinity;
       status.textContent = 'Enter a city and country, then select Show times.';
+      clearSchedule(status.textContent);
       return;
     }
 
-    const place = selected + ', ' + country;
-    status.textContent = 'Loading ' + place + '…';
-    const query = new URLSearchParams({
-      city: selected, country, method: '3', school: '0'
-    });
-    const timer = setTimeout(() => controller.abort(), 15000);
-
-    function dateIn(timeZone, now) {
-      const formatter = new Intl.DateTimeFormat('en-GB', {
-        timeZone, day: '2-digit', month: '2-digit', year: 'numeric'
-      });
-      const parts = Object.fromEntries(
-        formatter.formatToParts(now).map(({type, value}) => [type, value])
-      );
-      return [parts.day, parts.month, parts.year].join('-');
-    }
-
+    refreshing = true;
+    retryAt = 0;
+    const place = selected+', '+country;
+    if (schedule?.place !== place) clearSchedule('Loading prayer times for '+place+'…');
+    status.textContent = 'Loading '+place+'…';
+    const query = new URLSearchParams({city:selected,country,method:'3',school:'0',iso8601:'true'});
+    const timer = setTimeout(() => controller.abort(),15000);
     async function fetchDay(date) {
-      const response = await fetch(
-        'https://api.aladhan.com/v1/timingsByCity/' + date + '?' + query,
-        {signal: controller.signal, cache: 'no-store'}
-      );
-      if (!response.ok) throw new Error('Prayer times request failed');
+      const response = await fetch('https://api.aladhan.com/v1/timingsByCity/'+date+'?'+query,{
+        signal:controller.signal,cache:'no-store'
+      });
+      if (!response.ok) throw new Error('Prayer times unavailable');
       const {data} = await response.json();
-      if (data?.date?.gregorian?.date !== date || !data.meta?.timezone) {
-        throw new Error('Unexpected date or missing time zone');
-      }
+      if (data?.date?.gregorian?.date !== date || !data.meta?.timezone) throw new Error('Invalid date or time zone');
       return data;
     }
-
+    function eventsFor(data,names,zone,tomorrow) {
+      return names.map(name => {
+        const value = data.timings?.[name];
+        const at = Date.parse(value);
+        if (typeof value !== 'string' || !/(?:Z|[+-]\d{2}:\d{2})$/i.test(value) || !Number.isFinite(at)) {
+          throw new Error('Invalid timing');
+        }
+        return {name,at,time:timeFor(value,zone),tomorrow};
+      });
+    }
     try {
       const now = new Date();
-      const firstDate = dateIn('Europe/Madrid', now);
-      let data = await fetchDay(firstDate);
+      const seedDate = dateIn('Europe/Madrid',now);
+      let data = await fetchDay(seedDate);
       const zone = data.meta.timezone;
-      const date = dateIn(zone, now);
-
-      if (date !== firstDate) data = await fetchDay(date);
-      if (activeRequest !== controller || controller.signal.aborted) return;
+      const date = dateIn(zone,now);
+      if (date !== seedDate) data = await fetchDay(date);
       if (data.meta.timezone !== zone) throw new Error('Location time zone changed');
-
-      const times = rows.map(row => data.timings?.[row.cells[0].textContent]);
-      if (!times.every(time => typeof time === 'string' &&
-          /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time))) {
-        throw new Error('Incomplete timings');
-      }
-
-      rows.forEach((row, i) => { row.cells[1].textContent = times[i]; });
-      status.textContent = place + ' · ' + date + ' · ' + zone;
+      if (activeRequest !== controller || controller.signal.aborted) return;
+      const times = eventsFor(data,rows.map(row => row.cells[0].textContent),zone,false);
+      const events = times.filter(event => prayerNames.includes(event.name)).sort((a,b)=>a.at-b.at);
+      schedule = {date,zone,place,events};
+      rows.forEach((row,i) => { row.cells[1].textContent = times[i].time; });
+      status.textContent = place+' · '+date+' · '+zone;
+      todayBanner.textContent = place+' · '+times.map(event => event.name+' '+event.time).join('   ·   ');
       table.hidden = false;
-    } catch {
-      if (activeRequest === controller) {
-        status.textContent = 'Times unavailable for ' + place +
-          '. Check the spelling and try again.';
+      tick();
+      try {
+        const tomorrow = await fetchDay(nextDate(date));
+        if (activeRequest !== controller || controller.signal.aborted) return;
+        if (tomorrow.meta.timezone !== zone) throw new Error('Location time zone changed');
+        events.push(...eventsFor(tomorrow,['Fajr'],zone,true));
+      } catch {
+        if (activeRequest === controller && !events.some(event => event.at > Date.now())) {
+          upcoming.textContent = 'Tomorrow’s Fajr unavailable';
+          countdown.textContent = '';
+        }
       }
+    } catch {
+      if (activeRequest !== controller) return;
+      status.textContent = 'Times unavailable for '+place+'. Check the spelling and try again.';
+      if (!schedule) clearSchedule(status.textContent);
     } finally {
       clearTimeout(timer);
+      if (activeRequest === controller) {
+        refreshing = false;
+        retryAt = Date.now()+60000;
+        tick();
+      }
     }
   }
 
@@ -783,11 +911,9 @@ window.addEventListener('resize',updateReadHeaderHeight);
     refresh();
   };
   document.getElementById('readPrayerRefresh').onclick = refresh;
-  panel.addEventListener('close', () => {
-    const previous = activeRequest;
-    activeRequest = undefined;
-    previous?.abort();
-  });
+  tick();
+  setInterval(tick,1000);
+  document.addEventListener('visibilitychange',tick);
 })();
 </script>
 <!-- DETLENG_RECITE_MAIN_V2 -->
